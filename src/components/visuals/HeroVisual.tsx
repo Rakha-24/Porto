@@ -10,6 +10,38 @@ import {
 } from "react";
 import Topology2D from "./Topology2D";
 import { setVisualMode, useVisualMode } from "./visual-mode";
+import type { Lang } from "../../i18n/content";
+
+const labels = {
+  id: {
+    title: "Topologi / 01",
+    group: "Pilih tampilan visual",
+    aria3d: "Tampilkan visual 3D di seluruh halaman",
+    aria2d: "Tampilkan visual 2D di seluruh halaman",
+    title3d: "Tampilkan 3D di seluruh halaman",
+    title2d: "Tampilkan 2D di seluruh halaman",
+    stage: "Visual topologi layanan: satu inti server dengan tiga node, web, Docker, dan IoT.",
+    hover: "Gerakkan kursor untuk memiringkan",
+    touch: "Sentuh dan geser untuk memiringkan",
+    flat: "Diagram ringan tanpa WebGL",
+    active3d: "3D aktif / seluruh halaman",
+    core: "1 inti / 3 node",
+  },
+  en: {
+    title: "Topology / 01",
+    group: "Choose visual mode",
+    aria3d: "Show the 3D visual across the page",
+    aria2d: "Show the 2D visual across the page",
+    title3d: "Show 3D across the page",
+    title2d: "Show 2D across the page",
+    stage: "Service topology visual: one server core with three nodes, web, Docker, and IoT.",
+    hover: "Move the cursor to tilt",
+    touch: "Touch and drag to tilt",
+    flat: "Lightweight diagram without WebGL",
+    active3d: "3D active / whole page",
+    core: "1 core / 3 nodes",
+  },
+} as const;
 
 const StackCanvas = lazy(() => import("./StackCanvas"));
 
@@ -55,7 +87,8 @@ class SceneBoundary extends Component<
   }
 }
 
-export default function HeroVisual() {
+export default function HeroVisual({ lang = "id" }: { lang?: Lang }) {
+  const copy = labels[lang];
   const mode = useVisualMode();
   const [inView, setInView] = useState(true);
   const [canHover, setCanHover] = useState(true);
@@ -87,15 +120,15 @@ export default function HeroVisual() {
   return (
     <div className="visual-frame" data-mode={mode}>
       <div className="visual-head">
-        <span className="visual-title">Topologi / 01</span>
-        <div className="mode-switch" role="group" aria-label="Pilih tampilan visual">
+        <span className="visual-title">{copy.title}</span>
+        <div className="mode-switch" role="group" aria-label={copy.group}>
           <button
             type="button"
             data-visual-set="3d"
             aria-pressed={mode === "3d"}
             onClick={() => setVisualMode("3d")}
-            aria-label="Tampilkan visual 3D di seluruh halaman"
-            title="Tampilkan 3D di seluruh halaman"
+            aria-label={copy.aria3d}
+            title={copy.title3d}
           >
             3D
           </button>
@@ -104,8 +137,8 @@ export default function HeroVisual() {
             data-visual-set="2d"
             aria-pressed={mode === "2d"}
             onClick={() => setVisualMode("2d")}
-            aria-label="Tampilkan visual 2D di seluruh halaman"
-            title="Tampilkan 2D di seluruh halaman"
+            aria-label={copy.aria2d}
+            title={copy.title2d}
           >
             2D
           </button>
@@ -116,17 +149,17 @@ export default function HeroVisual() {
         className="visual-stage"
         ref={stage}
         role="img"
-        aria-label="Visual topologi layanan: satu inti server dengan tiga node, web, Docker, dan IoT."
+        aria-label={copy.stage}
       >
         {mode === "3d" ? (
-          <Suspense fallback={<Topology2D />}>
+          <Suspense fallback={<Topology2D lang={lang} />}>
             <SceneBoundary onError={() => setVisualMode("2d")}>
               <StackCanvas theme={theme} active={inView} reduced={reduced} />
             </SceneBoundary>
           </Suspense>
         ) : (
           <div className="visual-2d">
-            <Topology2D />
+            <Topology2D lang={lang} />
           </div>
         )}
       </div>
@@ -135,11 +168,11 @@ export default function HeroVisual() {
         <span>
           {mode === "3d"
             ? canHover
-              ? "Gerakkan kursor untuk memiringkan"
-              : "Sentuh dan geser untuk memiringkan"
-            : "Diagram ringan tanpa WebGL"}
+              ? copy.hover
+              : copy.touch
+            : copy.flat}
         </span>
-        <span>{mode === "3d" ? "3D aktif / seluruh halaman" : "1 inti / 3 node"}</span>
+        <span>{mode === "3d" ? copy.active3d : copy.core}</span>
       </div>
     </div>
   );

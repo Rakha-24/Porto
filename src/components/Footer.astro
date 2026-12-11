@@ -1,4 +1,12 @@
 ---
+import { content, type Lang } from "../i18n/content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
 const year = new Date().getFullYear();
 ---
 
@@ -6,12 +14,12 @@ const year = new Date().getFullYear();
   <div class="shell footer-inner">
     <div>
       <div class="footer-name">Rakha Labib Sanjaya</div>
-      <p class="footer-meta">Kertosono, Jawa Timur · Portofolio 2026</p>
+      <p class="footer-meta">{t.footer.meta}</p>
     </div>
     <div class="footer-links">
-      <a href="mailto:rakha24ls@gmail.com">Email</a>
-      <a href="https://github.com/Rakha-24" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="#top">Kembali ke atas</a>
+      <a href="mailto:rakha24ls@gmail.com">{t.footer.email}</a>
+      <a href="https://github.com/Rakha-24" target="_blank" rel="noopener noreferrer">{t.footer.github}</a>
+      <a href="#top">{t.footer.top}</a>
       <span aria-hidden="true">© {year}</span>
     </div>
   </div>

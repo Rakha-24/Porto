@@ -31,8 +31,29 @@ const [serif, serifItalic, sans, mono, portrait] = await Promise.all([
   dataURI("src/assets/portrait.png", "image/png"),
 ]);
 
-const html = `<!doctype html>
-<html lang="id">
+const copy = {
+  id: {
+    lang: "id",
+    file: "og.png",
+    meta: "Portofolio 2026",
+    place: "Kertosono, Jawa Timur",
+    kicker: "Pelajar RPL, SMKN 1 Kertosono",
+    desc: "Aplikasi web, home server Linux, dan rancangan antarmuka. Dari konfigurasi server sampai detail tampilan.",
+    caption: "RPL / SMKN 1",
+  },
+  en: {
+    lang: "en",
+    file: "og-en.png",
+    meta: "Portfolio 2026",
+    place: "Kertosono, East Java",
+    kicker: "Software Engineering Student, SMKN 1 Kertosono",
+    desc: "Web applications, a Linux home server, and interface design. From server configuration to the last visual detail.",
+    caption: "Software Eng. / SMKN 1",
+  },
+};
+
+const render = (c) => `<!doctype html>
+<html lang="${c.lang}">
 <head>
 <meta charset="utf-8" />
 <style>
@@ -280,18 +301,15 @@ const html = `<!doctype html>
     <span class="ring ring-b" aria-hidden="true"></span>
 
     <header>
-      <span class="meta-left">Portofolio 2026</span>
-      <span class="meta-right"><span>Kertosono, Jawa Timur</span></span>
+      <span class="meta-left">${c.meta}</span>
+      <span class="meta-right"><span>${c.place}</span></span>
     </header>
 
     <div class="main">
       <div>
-        <p class="kicker">Pelajar RPL, SMKN 1 Kertosono</p>
+        <p class="kicker">${c.kicker}</p>
         <h1>Rakha Labib<br /><em>Sanjaya</em></h1>
-        <p class="desc">
-          Aplikasi web, home server Linux, dan rancangan antarmuka. Dari konfigurasi
-          server sampai detail tampilan.
-        </p>
+        <p class="desc">${c.desc}</p>
         <ul class="tags">
           <li>Web</li>
           <li>Linux</li>
@@ -306,7 +324,7 @@ const html = `<!doctype html>
         </div>
         <figcaption>
           <span>Kertosono, 2026</span>
-          <span>RPL / SMKN 1</span>
+          <span>${c.caption}</span>
         </figcaption>
       </figure>
     </div>
@@ -324,15 +342,17 @@ const page = await browser.newPage({
   viewport: { width: 1200, height: 630 },
   deviceScaleFactor: 1,
 });
-await page.setContent(html, { waitUntil: "load" });
-await page.evaluate(() => document.fonts.ready);
-await page.waitForTimeout(200);
 
 await mkdir(path.join(root, "public"), { recursive: true });
-const output = path.join(root, "public", "og.png");
-await page.screenshot({ path: output, type: "png" });
 
-const { size } = await stat(output);
-console.log(`wrote public/og.png (1200x630, ${(size / 1024).toFixed(1)} KB)`);
+for (const c of Object.values(copy)) {
+  await page.setContent(render(c), { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(200);
+  const output = path.join(root, "public", c.file);
+  await page.screenshot({ path: output, type: "png" });
+  const { size } = await stat(output);
+  console.log(`wrote public/${c.file} (1200x630, ${(size / 1024).toFixed(1)} KB)`);
+}
 
 await browser.close();

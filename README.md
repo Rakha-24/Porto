@@ -35,10 +35,14 @@ Skrip QA membutuhkan dev server yang sedang berjalan di port 4321.
 
 ## Struktur
 
-- `src/pages/index.astro`: seluruh bagian halaman dan interaksi kecil.
+- `src/pages/index.astro`: rute bahasa Indonesia.
+- `src/pages/en/index.astro`: rute bahasa Inggris di `/en/`.
+- `src/components/HomeSections.astro`: seluruh bagian halaman dan interaksi kecil,
+  dipakai kedua bahasa.
+- `src/i18n/content.ts`: seluruh salinan teks Indonesia dan Inggris.
 - `src/layouts/Base.astro`: tema awal tanpa flash, meta, JSON-LD, reveal.
-- `src/components/Header.astro`: navigasi, menu seluler, siklus tema, dan tombol
-  visual 2D/3D global.
+- `src/components/Header.astro`: navigasi, menu seluler, tombol bahasa, siklus
+  tema, dan tombol visual 2D/3D global.
 - `src/components/CommandPalette.astro`: pencarian bagian, tema, 2D/3D, tautan.
 - `src/components/visuals/HeroVisual.tsx`: pemilih 2D/3D, fallback WebGL,
   pemuatan malas, dan jeda saat keluar layar.
@@ -48,6 +52,16 @@ Skrip QA membutuhkan dev server yang sedang berjalan di port 4321.
 - `src/components/visuals/Topology2D.tsx`: diagram SVG alternatif.
 - `src/styles/global.css`: token warna, tipografi, kedalaman 3D, dan seluruh
   tata letak.
+
+## Bahasa
+
+- Bahasa Indonesia berada di `/`, bahasa Inggris di `/en/`. Keduanya dirender
+  statis dari `src/i18n/content.ts`, jadi tidak ada pergantian teks di klien.
+- Tombol `EN` / `ID` di header berpindah rute dan mempertahankan bagian yang
+  sedang dibaca lewat hash.
+- Setiap halaman punya `lang`, `canonical`, `hreflang` (`id`, `en`,
+  `x-default`), dan `og:locale` sendiri.
+
 
 ## Tema dan mode visual
 
@@ -65,9 +79,11 @@ Skrip QA membutuhkan dev server yang sedang berjalan di port 4321.
 
 ## Gambar pratinjau
 
-- `public/og.png` adalah kartu 1200x630 untuk `og:image` dan `twitter:image`.
+- `public/og.png` adalah kartu 1200x630 untuk `og:image` dan `twitter:image` versi
+  Indonesia. Versi Inggris ada di `public/og-en.png` dan dipakai otomatis di
+  `/en/`.
 - Ubah teks atau tata letaknya di `scripts/og.mjs`, lalu jalankan `npm run og`
-  untuk merender ulang. Skrip memakai font situs dan foto yang sama.
+  untuk merender ulang keduanya. Skrip memakai font situs dan foto yang sama.
 - Domain kanonis diatur lewat `site` di `astro.config.mjs`. Nilai itu dipakai
   untuk `canonical`, `og:url`, dan URL absolut `og:image`.
 

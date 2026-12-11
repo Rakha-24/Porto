@@ -1,35 +1,77 @@
 ---
+import { content, type Lang } from "../i18n/content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const otherLang: Lang = lang === "id" ? "en" : "id";
+const langHref = lang === "id" ? "/en/" : "/";
+
 const nav = [
-  { href: "#tentang", label: "Tentang", index: "01" },
-  { href: "#kerja", label: "Karya", index: "02" },
-  { href: "#desain", label: "Desain", index: "03" },
-  { href: "#sistem", label: "Sistem", index: "04" },
-  { href: "#kontak", label: "Kontak", index: "05" },
+  { href: "#tentang", label: t.nav.about, index: "01" },
+  { href: "#kerja", label: t.nav.work, index: "02" },
+  { href: "#desain", label: t.nav.design, index: "03" },
+  { href: "#sistem", label: t.nav.system, index: "04" },
+  { href: "#kontak", label: t.nav.contact, index: "05" },
 ];
 ---
 
-<header class="site-header">
+<header
+  class="site-header"
+  data-theme-auto={t.header.themeAuto}
+  data-theme-light={t.header.themeLight}
+  data-theme-dark={t.header.themeDark}
+  data-theme-aria-auto={t.header.themeAriaAuto}
+  data-theme-aria-light={t.header.themeAriaLight}
+  data-theme-aria-dark={t.header.themeAriaDark}
+  data-theme-title-auto={t.header.themeTitleAuto}
+  data-theme-title-light={t.header.themeTitleLight}
+  data-theme-title-dark={t.header.themeTitleDark}
+  data-visual-aria-2d={t.header.visualAria2d}
+  data-visual-aria-3d={t.header.visualAria3d}
+  data-visual-title-2d={t.header.visualTitle2d}
+  data-visual-title-3d={t.header.visualTitle3d}
+  data-menu-open={t.header.menuOpen}
+  data-menu-close={t.header.menuClose}
+>
   <div class="shell header-inner">
     <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true">R</span>
       <span>Rakha Labib</span>
       <span class="brand-sub" aria-hidden="true">/ 2026</span>
+      <span class="sr-only">{t.header.brandAria}</span>
     </a>
 
-    <nav class="nav-desktop" aria-label="Navigasi utama">
+    <nav class="nav-desktop" aria-label={t.nav.primary}>
       {nav.map((item) => (
         <a class="nav-link" href={item.href}>{item.label}</a>
       ))}
     </nav>
 
     <div class="header-actions">
+      <a
+        class="icon-btn lang-toggle"
+        href={langHref}
+        hreflang={otherLang}
+        data-lang-switch
+        data-lang-base={langHref}
+        title={`${t.header.langAria} (${t.header.langTag})`}
+        data-cursor-label={t.header.langCursor}
+      >
+        <span>{t.header.langTag}</span>
+        <span class="sr-only">{t.header.langAria}</span>
+      </a>
+
       <button class="cmd-trigger" type="button" data-cmd-open>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5"></circle>
           <path d="m16 16 4.2 4.2"></path>
         </svg>
-        <span class="cmd-text">Cari</span>
-        <span class="sr-only">bagian, tautan, atau perintah</span>
+        <span class="cmd-text">{t.header.search}</span>
+        <span class="sr-only">{t.header.searchSr}</span>
         <kbd class="kbd" aria-hidden="true">⌘K</kbd>
       </button>
 
@@ -37,8 +79,8 @@ const nav = [
         class="icon-btn theme-toggle"
         type="button"
         id="theme-toggle"
-        aria-label="Ganti tema, saat ini otomatis mengikuti sistem"
-        title="Tema: otomatis mengikuti sistem"
+        aria-label={t.header.themeAriaAuto}
+        title={t.header.themeTitleAuto}
       >
         <span class="theme-icon theme-icon-auto" aria-hidden="true">
           <svg class="icon" viewBox="0 0 24 24">
@@ -57,7 +99,7 @@ const nav = [
             <path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.3 8.3 0 1 0 10.4 10.4Z"></path>
           </svg>
         </span>
-        <span class="theme-label" data-theme-label>Otomatis</span>
+        <span class="theme-label" data-theme-label>{t.header.themeAuto}</span>
       </button>
 
       <button
@@ -65,8 +107,8 @@ const nav = [
         type="button"
         id="visual-toggle"
         aria-pressed="false"
-        aria-label="Visual 2D aktif, ganti ke 3D"
-        title="Visual 2D, klik untuk 3D"
+        aria-label={t.header.visualAria2d}
+        title={t.header.visualTitle2d}
       >
         <span class="visual-icon visual-icon-3d" aria-hidden="true">
           <svg class="icon" viewBox="0 0 24 24">
@@ -87,7 +129,7 @@ const nav = [
         class="icon-btn mobile-toggle"
         type="button"
         id="mobile-toggle"
-        aria-label="Buka menu navigasi"
+        aria-label={t.header.menuOpen}
         aria-expanded="false"
         aria-controls="mobile-nav"
       >
@@ -98,7 +140,7 @@ const nav = [
     </div>
   </div>
 
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler" hidden>
+  <nav class="mobile-nav" id="mobile-nav" aria-label={t.nav.mobile} hidden>
     <ul>
       {nav.map((item) => (
         <li>
@@ -115,15 +157,22 @@ const nav = [
 <script>
   const modes = ["auto", "light", "dark"] as const;
   type Mode = (typeof modes)[number];
+
+  const header = document.querySelector<HTMLElement>(".site-header");
   const labels: Record<Mode, string> = {
-    auto: "Otomatis",
-    light: "Terang",
-    dark: "Gelap",
+    auto: header?.dataset.themeAuto ?? "",
+    light: header?.dataset.themeLight ?? "",
+    dark: header?.dataset.themeDark ?? "",
   };
   const ariaLabels: Record<Mode, string> = {
-    auto: "Ganti tema, saat ini otomatis mengikuti sistem",
-    light: "Ganti tema, saat ini terang",
-    dark: "Ganti tema, saat ini gelap",
+    auto: header?.dataset.themeAriaAuto ?? "",
+    light: header?.dataset.themeAriaLight ?? "",
+    dark: header?.dataset.themeAriaDark ?? "",
+  };
+  const titles: Record<Mode, string> = {
+    auto: header?.dataset.themeTitleAuto ?? "",
+    light: header?.dataset.themeTitleLight ?? "",
+    dark: header?.dataset.themeTitleDark ?? "",
   };
 
   const root = document.documentElement;
@@ -141,7 +190,7 @@ const nav = [
     if (label) label.textContent = labels[mode];
     if (button) {
       button.setAttribute("aria-label", ariaLabels[mode]);
-      button.setAttribute("title", `Tema: ${labels[mode].toLowerCase()}${mode === "auto" ? " mengikuti sistem" : ""}`);
+      button.setAttribute("title", titles[mode]);
     }
     if (persist) {
       try {
@@ -187,16 +236,20 @@ const nav = [
 
   const visualButton = document.getElementById("visual-toggle");
   const visualLabel = document.querySelector<HTMLElement>("[data-visual-label]");
+  const visualAria: Record<"2d" | "3d", string> = {
+    "2d": header?.dataset.visualAria2d ?? "",
+    "3d": header?.dataset.visualAria3d ?? "",
+  };
+  const visualTitle: Record<"2d" | "3d", string> = {
+    "2d": header?.dataset.visualTitle2d ?? "",
+    "3d": header?.dataset.visualTitle3d ?? "",
+  };
   const syncVisual = () => {
     const mode = root.dataset.visualMode === "3d" ? "3d" : "2d";
-    const other = mode === "3d" ? "2D" : "3D";
     if (visualLabel) visualLabel.textContent = mode.toUpperCase();
     visualButton?.setAttribute("aria-pressed", String(mode === "3d"));
-    visualButton?.setAttribute(
-      "aria-label",
-      `Visual ${mode.toUpperCase()} aktif, ganti ke ${other}`
-    );
-    visualButton?.setAttribute("title", `Visual ${mode.toUpperCase()}, klik untuk ${other}`);
+    visualButton?.setAttribute("aria-label", visualAria[mode]);
+    visualButton?.setAttribute("title", visualTitle[mode]);
   };
 
   syncVisual();
@@ -216,13 +269,24 @@ const nav = [
 
   window.addEventListener("visual-mode-change", syncVisual);
 
+  // The language switch keeps the current section so the reader lands in the
+  // same place after the page changes language.
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const base = link.dataset.langBase ?? "/";
+      link.setAttribute("href", `${base}${window.location.hash}`);
+    });
+  });
+
   const toggle = document.getElementById("mobile-toggle");
   const mobileNav = document.getElementById("mobile-nav");
+  const menuOpen = header?.dataset.menuOpen ?? "";
+  const menuClose = header?.dataset.menuClose ?? "";
   const closeNav = () => {
     if (!mobileNav || !toggle) return;
     mobileNav.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Buka menu navigasi");
+    toggle.setAttribute("aria-label", menuOpen);
   };
 
   toggle?.addEventListener("click", () => {
@@ -230,7 +294,7 @@ const nav = [
     const open = mobileNav.hidden;
     mobileNav.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+    toggle.setAttribute("aria-label", open ? menuClose : menuOpen);
   });
 
   mobileNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));

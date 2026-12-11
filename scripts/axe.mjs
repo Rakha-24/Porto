@@ -3,10 +3,10 @@ import AxeBuilder from "@axe-core/playwright";
 
 const browser = await chromium.launch();
 
-async function audit(name, options) {
+async function audit(name, path, options) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4321", { waitUntil: "networkidle" });
+  await page.goto(`http://127.0.0.1:4321${path}`, { waitUntil: "networkidle" });
   await page.waitForTimeout(1200);
   await page.evaluate(async () => {
     const root = document.documentElement;
@@ -31,8 +31,10 @@ async function audit(name, options) {
   await context.close();
 }
 
-await audit("desktop-light", { viewport: { width: 1440, height: 1000 }, colorScheme: "light" });
-await audit("desktop-dark", { viewport: { width: 1440, height: 1000 }, colorScheme: "dark" });
-await audit("mobile-dark", { viewport: { width: 390, height: 844 }, colorScheme: "dark", isMobile: true, hasTouch: true });
+await audit("desktop-light", "/", { viewport: { width: 1440, height: 1000 }, colorScheme: "light" });
+await audit("desktop-dark", "/", { viewport: { width: 1440, height: 1000 }, colorScheme: "dark" });
+await audit("mobile-dark", "/", { viewport: { width: 390, height: 844 }, colorScheme: "dark", isMobile: true, hasTouch: true });
+await audit("en-desktop-light", "/en/", { viewport: { width: 1440, height: 1000 }, colorScheme: "light" });
+await audit("en-mobile-dark", "/en/", { viewport: { width: 390, height: 844 }, colorScheme: "dark", isMobile: true, hasTouch: true });
 
 await browser.close();

@@ -1,4 +1,18 @@
 import type { ReactNode } from "react";
+import type { Lang } from "../../i18n/content";
+
+const labels = {
+  id: {
+    aria: "Diagram topologi: satu server inti dengan tiga node layanan, yaitu web, Docker, dan IoT.",
+    container: "KONTAINER",
+    map: "SKEMA LAYANAN",
+  },
+  en: {
+    aria: "Topology diagram: one server core with three service nodes, web, Docker, and IoT.",
+    container: "CONTAINER",
+    map: "SERVICE MAP",
+  },
+} as const;
 
 const ticks = Array.from({ length: 24 }, (_, index) => index * 15);
 
@@ -35,13 +49,14 @@ function Node({ x, y, label, sub, accent = false, children }: NodeProps) {
   );
 }
 
-export default function Topology2D() {
+export default function Topology2D({ lang = "id" }: { lang?: Lang }) {
+  const copy = labels[lang];
   return (
     <div className="topo">
       <svg
         viewBox="0 0 560 560"
         role="img"
-        aria-label="Diagram topologi: satu server inti dengan tiga node layanan, yaitu web, Docker, dan IoT."
+        aria-label={copy.aria}
       >
         <g opacity="0.55" stroke="var(--line)" strokeWidth="1">
           <line x1="40" y1="280" x2="520" y2="280" strokeDasharray="2 7" />
@@ -100,7 +115,7 @@ export default function Topology2D() {
           <path d="M2 -6 -2 6" />
         </Node>
 
-        <Node x={150} y={330} label="DOCKER" sub="KONTAINER">
+        <Node x={150} y={330} label="DOCKER" sub={copy.container}>
           <rect x="-9" y="-7" width="6" height="5" />
           <rect x="-2" y="-7" width="6" height="5" />
           <rect x="5" y="-7" width="5" height="5" />
@@ -116,7 +131,7 @@ export default function Topology2D() {
           <path d="M-19 -8a26 26 0 0 1 38 0" />
         </Node>
 
-        <text className="node-label" x="40" y="52">SKEMA LAYANAN</text>
+        <text className="node-label" x="40" y="52">{copy.map}</text>
       </svg>
     </div>
   );

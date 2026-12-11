@@ -1,109 +1,86 @@
-<dialog class="cmd-dialog" id="cmd-dialog" aria-labelledby="cmd-title">
-  <h2 id="cmd-title" class="sr-only">Pencarian dan perintah</h2>
+---
+import { content, type Lang } from "../i18n/content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const p = t.palette;
+---
+
+<dialog
+  class="cmd-dialog"
+  id="cmd-dialog"
+  aria-labelledby="cmd-title"
+  data-msg-copied={t.copy.ok}
+  data-msg-failed={t.copy.fail}
+  data-msg-unsupported={t.copy.unsupported}
+>
+  <h2 id="cmd-title" class="sr-only">{p.title}</h2>
   <div class="cmd-head">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="11" cy="11" r="6.5"></circle>
       <path d="m16 16 4.2 4.2"></path>
     </svg>
-    <label class="sr-only" for="cmd-input">Cari bagian, tautan, atau perintah</label>
+    <label class="sr-only" for="cmd-input">{p.inputLabel}</label>
     <input
       id="cmd-input"
       type="search"
-      placeholder="Cari bagian atau perintah"
+      placeholder={p.placeholder}
       autocomplete="off"
       spellcheck="false"
     />
-    <button class="icon-btn" type="button" id="cmd-close" aria-label="Tutup pencarian" style="width:2.25rem;height:2.25rem;">
+    <button class="icon-btn" type="button" id="cmd-close" aria-label={p.close} style="width:2.25rem;height:2.25rem;">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="m6 6 12 12M18 6 6 18"></path>
       </svg>
     </button>
   </div>
 
-  <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Hasil pencarian">
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#tentang">
-        <span>Tentang Rakha</span><span class="cmd-kind">Bagian</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#kerja">
-        <span>Karya</span><span class="cmd-kind">Bagian</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#desain">
-        <span>Desain &amp; purwarupa</span><span class="cmd-kind">Bagian</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#sistem">
-        <span>Ruang server</span><span class="cmd-kind">Bagian</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#kontak">
-        <span>Kontak</span><span class="cmd-kind">Bagian</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="theme" data-value="auto">
-        <span>Tema: ikuti sistem</span><span class="cmd-kind">Tampilan</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="theme" data-value="light">
-        <span>Tema: terang</span><span class="cmd-kind">Tampilan</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="theme" data-value="dark">
-        <span>Tema: gelap</span><span class="cmd-kind">Tampilan</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="visual" data-value="3d">
-        <span>Visual: 3D untuk halaman</span><span class="cmd-kind">Tampilan</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="visual" data-value="2d">
-        <span>Visual: 2D untuk halaman</span><span class="cmd-kind">Tampilan</span>
-      </button>
-    </li>
+  <ul class="cmd-list" id="cmd-list" role="listbox" aria-label={p.results}>
+    {p.sections.map((item) => (
+      <li role="presentation">
+        <button type="button" role="option" aria-selected="false" data-action="section" data-value={item.value}>
+          <span>{item.label}</span><span class="cmd-kind">{p.kinds.section}</span>
+        </button>
+      </li>
+    ))}
+    {p.themes.map((item) => (
+      <li role="presentation">
+        <button type="button" role="option" aria-selected="false" data-action="theme" data-value={item.value}>
+          <span>{item.label}</span><span class="cmd-kind">{p.kinds.display}</span>
+        </button>
+      </li>
+    ))}
+    {p.visuals.map((item) => (
+      <li role="presentation">
+        <button type="button" role="option" aria-selected="false" data-action="visual" data-value={item.value}>
+          <span>{item.label}</span><span class="cmd-kind">{p.kinds.display}</span>
+        </button>
+      </li>
+    ))}
     <li role="presentation">
       <button type="button" role="option" aria-selected="false" data-action="copy-email">
-        <span>Salin email</span><span class="cmd-kind">Tindakan</span>
+        <span>{p.copyEmail}</span><span class="cmd-kind">{p.kinds.action}</span>
       </button>
     </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://github.com/Rakha-24">
-        <span>GitHub, Rakha-24</span><span class="cmd-kind">Tautan</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://sigap-flame-eight.vercel.app/">
-        <span>SIGAP, situs langsung</span><span class="cmd-kind">Tautan</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://github.com/Rakha-24/school-website">
-        <span>school-website, GitHub</span><span class="cmd-kind">Tautan</span>
-      </button>
-    </li>
-    <li role="presentation">
-      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://github.com/Rakha-24/bengkel">
-        <span>bengkel, GitHub</span><span class="cmd-kind">Tautan</span>
-      </button>
-    </li>
+    {p.links.map((item) => (
+      <li role="presentation">
+        <button type="button" role="option" aria-selected="false" data-action="external" data-value={item.value}>
+          <span>{item.label}</span><span class="cmd-kind">{p.kinds.link}</span>
+        </button>
+      </li>
+    ))}
   </ul>
 
-  <p class="cmd-empty" id="cmd-empty" hidden> Tidak ada hasil. Coba kata lain.</p>
+  <p class="cmd-empty" id="cmd-empty" hidden>{p.empty}</p>
 
   <div class="cmd-foot">
-    <span>↑ ↓ untuk memilih</span>
-    <span>↵ untuk membuka</span>
-    <span>Esc untuk menutup</span>
+    <span>{p.hints.move}</span>
+    <span>{p.hints.open}</span>
+    <span>{p.hints.close}</span>
   </div>
 </dialog>
 
@@ -113,6 +90,11 @@
   const list = document.getElementById("cmd-list");
   const empty = document.getElementById("cmd-empty");
   const close = document.getElementById("cmd-close");
+  const messages = {
+    copied: dialog?.dataset.msgCopied ?? "",
+    failed: dialog?.dataset.msgFailed ?? "",
+    unsupported: dialog?.dataset.msgUnsupported ?? "",
+  };
   const options = Array.from(
     list?.querySelectorAll<HTMLButtonElement>("[data-action]") ?? []
   );
@@ -228,15 +210,14 @@
         closeDialog();
         const email = "rakha24ls@gmail.com";
         const status = document.getElementById("copy-status");
-        const done = () => {
-          if (status) status.textContent = "Email disalin ke papan klip.";
-        };
         if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(email).then(done).catch(() => {
-            if (status) status.textContent = "Penyalinan gagal. Gunakan tautan email di bagian kontak.";
+          navigator.clipboard.writeText(email).then(() => {
+            if (status) status.textContent = messages.copied;
+          }).catch(() => {
+            if (status) status.textContent = messages.failed;
           });
         } else if (status) {
-          status.textContent = "Penyalinan tidak didukung peramban ini.";
+          status.textContent = messages.unsupported;
         }
       } else if (action === "external") {
         closeDialog();

@@ -258,5 +258,29 @@ for (const width of [768, 1024, 1280]) {
   await tctx.close();
 }
 
+// Language switch: both routes, translated copy, and the hash is preserved
+const langCtx = await browser.newContext({
+  viewport: { width: 1440, height: 1000 },
+  permissions: ["clipboard-read", "clipboard-write"],
+});
+const lpage = await langCtx.newPage();
+watch(lpage, "lang");
+await lpage.goto("http://127.0.0.1:4321/#desain", { waitUntil: "networkidle" });
+await lpage.waitForTimeout(900);
+log("id lang:", await lpage.evaluate(() => document.documentElement.lang));
+await lpage.locator(".lang-toggle").click();
+await lpage.waitForLoadState("networkidle");
+await lpage.waitForTimeout(900);
+log("en lang:", await lpage.evaluate(() => document.documentElement.lang));
+log("en hash kept:", new URL(lpage.url()).hash);
+log("en nav:", JSON.stringify(await lpage.locator(".nav-desktop a").allInnerTexts()));
+log("en design status:", await lpage.locator(".case-status").innerText());
+log("en canonical:", await lpage.evaluate(() => document.querySelector('link[rel="canonical"]')?.getAttribute("href")));
+await lpage.locator(".lang-toggle").click();
+await lpage.waitForLoadState("networkidle");
+await lpage.waitForTimeout(700);
+log("id restored:", await lpage.evaluate(() => document.documentElement.lang), new URL(lpage.url()).hash);
+await langCtx.close();
+
 log("ERRORS:", errors.length ? errors : "none");
 await browser.close();
