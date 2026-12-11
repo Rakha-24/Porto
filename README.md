@@ -77,6 +77,13 @@ Skrip QA membutuhkan dev server yang sedang berjalan di port 4321.
 - Tombol visual di header mengubah seluruh halaman. Mode 2D juga mematikan
   kemiringan kartu, orbit, dan tumpukan layer, bukan hanya canvas hero.
 
+## Sitemap dan robots
+
+- `@astrojs/sitemap` membuat `sitemap-index.xml` dan `sitemap-0.xml` saat build,
+  berisi rute `/` dan `/en/`.
+- `public/robots.txt` mengizinkan semua perayap dan menunjuk ke
+  `https://rakha24ls.my.id/sitemap-index.xml`.
+
 ## Gambar pratinjau
 
 - `public/og.png` adalah kartu 1200x630 untuk `og:image` dan `twitter:image` versi
