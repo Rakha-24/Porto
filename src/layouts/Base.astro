@@ -13,6 +13,12 @@ const {
   title = "Rakha Labib Sanjaya · Portofolio 2026",
   description = "Portofolio Rakha Labib Sanjaya, pelajar RPL SMKN 1 Kertosono. Aplikasi web, home server Linux, dan rancangan antarmuka.",
 } = Astro.props;
+
+const siteURL = Astro.site ?? new URL("https://rakha24ls.my.id");
+const canonicalURL = new URL(Astro.url.pathname, siteURL);
+const ogImageURL = new URL("/og.png", siteURL);
+const ogImageAlt =
+  "Kartu portofolio Rakha Labib Sanjaya dengan nama besar di atas kertas hangat dan foto potret.";
 ---
 
 <!doctype html>
@@ -69,11 +75,23 @@ const {
     <meta name="author" content="Rakha Labib Sanjaya" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL.href} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Rakha Labib Sanjaya" />
+    <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageURL.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.href} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",

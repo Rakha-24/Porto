@@ -12,6 +12,8 @@
     "check": "astro check",
     "qa": "node scripts/qa.mjs",
     "qa:a11y": "node scripts/axe.mjs",
+    "og": "node scripts/og.mjs",
+    "deploy": "npm run build && rsync -avz --delete dist/ root@192.168.1.38:/var/www/porto/",
     "astro": "astro"
   },
   "dependencies": {

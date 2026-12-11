@@ -21,6 +21,8 @@ npm run build
 npm run preview
 ```
 
+`npm run deploy` membangun ulang lalu menyinkronkan `dist/` ke server produksi.
+
 ## Pemeriksaan
 
 ```bash
@@ -60,6 +62,14 @@ Skrip QA membutuhkan dev server yang sedang berjalan di port 4321.
   3D selama WebGL tersedia.
 - Tombol visual di header mengubah seluruh halaman. Mode 2D juga mematikan
   kemiringan kartu, orbit, dan tumpukan layer, bukan hanya canvas hero.
+
+## Gambar pratinjau
+
+- `public/og.png` adalah kartu 1200x630 untuk `og:image` dan `twitter:image`.
+- Ubah teks atau tata letaknya di `scripts/og.mjs`, lalu jalankan `npm run og`
+  untuk merender ulang. Skrip memakai font situs dan foto yang sama.
+- Domain kanonis diatur lewat `site` di `astro.config.mjs`. Nilai itu dipakai
+  untuk `canonical`, `og:url`, dan URL absolut `og:image`.
 
 ## Kursor
 
