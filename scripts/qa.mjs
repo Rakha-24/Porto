@@ -171,10 +171,9 @@ await page.waitForTimeout(350);
 log("stack layer 3 detail:", (await page.locator("#stack-detail").innerText()).split("\n")[0]);
 log("aria-expanded set:", await page.locator(".stack-layer").nth(2).getAttribute("aria-expanded"));
 
-// Note details toggle
-await page.locator("details.note summary").click();
-await page.waitForTimeout(250);
-log("design note open:", await page.locator("details.note").evaluate((el) => el.open));
+// The design case is a prototype, so it must say so and carry no live action
+log("design status:", await page.locator(".case-status").innerText());
+log("design action links:", await page.locator("#desain .project-actions a").count());
 
 // Copy email
 await page.locator("#copy-email").click();

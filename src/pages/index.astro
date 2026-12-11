@@ -298,8 +298,8 @@ const tools = [
           <h2 class="display">Yang saya bangun, <em>dan buktinya.</em></h2>
         </div>
         <p class="lede">
-          Tiga proyek dengan tangkapan layar asli, ditambah dua pekerjaan lain yang bisa dibuka
-          langsung di GitHub.
+          Dua proyek yang berjalan, dengan tangkapan layar asli, ditambah dua repositori yang bisa
+          dibuka langsung di GitHub.
         </p>
       </div>
 
@@ -423,72 +423,11 @@ const tools = [
         </div>
       </article>
 
-      <article class="project reveal">
-        <button
-          class="project-media"
-          type="button"
-          data-lightbox
-          data-cursor-label="Perbesar"
-          data-full={shots[2].src}
-          data-title="HealthMind"
-          data-kicker="Desain antarmuka"
-          data-alt="Halaman utama HealthMind, platform edukasi kesehatan dengan modul interaktif"
-          data-tilt="6"
-          style="--rx-base: 2.4deg; --ry-base: -2.4deg"
-          aria-label="Perbesar tangkapan layar HealthMind"
-        >
-          <Image
-            src={healthmindShot}
-            alt=""
-            widths={[640, 960, 1280]}
-            sizes="(max-width: 900px) 100vw, 56vw"
-            format="webp"
-            quality={82}
-          />
-          <span class="media-expand" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path>
-            </svg>
-          </span>
-          <span class="media-index" aria-hidden="true" data-index="03 / UI UX"></span>
-        </button>
-
-        <div>
-          <span class="project-kicker">Desain antarmuka</span>
-          <h3>HealthMind</h3>
-          <p>
-            Rancangan antarmuka aplikasi edukasi kesehatan. Alur belajar dan penyajian materi
-            disusun sebagai purwarupa sebelum masuk ke tahap pengembangan.
-          </p>
-          <dl class="project-meta">
-            <div>
-              <dt>Metode</dt>
-              <dd>Purwarupa, hierarki, tipografi</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>Selesai</dd>
-            </div>
-          </dl>
-          <details class="note">
-            <summary>
-              <span>Catatan desain</span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
-            <div class="note-body">
-              Fokusnya ada di dua hal: hierarki materi supaya pengguna tahu harus membaca apa
-              dulu, dan tipografi yang tetap nyaman di layar kecil. Purwarupa ini belum menjadi
-              aplikasi produksi.
-            </div>
-          </details>
-        </div>
-      </article>
-
       <div class="other-projects reveal">
         <h3>Proyek lain</h3>
         <ul class="other-list">
           <li>
-            <span class="index">04</span>
+            <span class="index">03</span>
             <div>
               <strong>school-website</strong>
               <span class="desc">
@@ -500,7 +439,7 @@ const tools = [
             </a>
           </li>
           <li>
-            <span class="index">05</span>
+            <span class="index">04</span>
             <div>
               <strong>bengkel</strong>
               <span class="desc">Platform multi-tenant untuk bengkel. Next.js, Supabase, dan TypeScript.</span>
@@ -510,6 +449,85 @@ const tools = [
             </a>
           </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="desain">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">03 / Desain &amp; purwarupa</span>
+          <h2 class="display">Rancangan, <em>sebelum jadi produk.</em></h2>
+        </div>
+        <p class="lede">
+          HealthMind adalah studi desain antarmuka, bukan aplikasi yang berjalan. Alur belajar dan
+          tampilannya saya susun untuk menguji hierarki materi dan keterbacaan di layar kecil.
+        </p>
+      </div>
+
+      <div class="design-board reveal">
+        <figure class="case-media">
+          <button
+            class="project-media case-shot"
+            type="button"
+            data-lightbox
+            data-cursor-label="Perbesar"
+            data-full={shots[2].src}
+            data-title="HealthMind, purwarupa"
+            data-kicker="Studi desain antarmuka"
+            data-alt="Halaman utama HealthMind, rancangan platform edukasi kesehatan dengan modul interaktif"
+            aria-label="Perbesar tangkapan layar purwarupa HealthMind"
+          >
+            <Image
+              src={healthmindShot}
+              alt=""
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 1100px) 100vw, 50vw"
+              format="webp"
+              quality={82}
+            />
+            <span class="media-expand" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path>
+              </svg>
+            </span>
+            <span class="media-index" aria-hidden="true" data-index="01 / STUDI DESAIN"></span>
+          </button>
+          <figcaption class="case-caption">
+            <span>Purwarupa antarmuka</span>
+            <span>HealthMind / 2026</span>
+          </figcaption>
+        </figure>
+
+        <div class="case-copy">
+          <span class="case-status">Purwarupa</span>
+          <span class="project-kicker">Studi desain antarmuka</span>
+          <h3>HealthMind</h3>
+          <p>
+            Rancangan platform edukasi kesehatan untuk remaja. Cakupannya halaman utama, daftar
+            modul, dan alur membaca materi, dengan penekanan pada urutan belajar yang jelas.
+          </p>
+          <dl class="project-meta">
+            <div>
+              <dt>Ruang lingkup</dt>
+              <dd>Alur, hierarki, tipografi</dd>
+            </div>
+            <div>
+              <dt>Tahap</dt>
+              <dd>Purwarupa desain, belum dibangun</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="case-note">
+          <span class="case-note-label">Catatan</span>
+          <p>
+            Fokusnya ada di dua hal: hierarki materi supaya pengguna tahu harus membaca apa dulu,
+            dan tipografi yang tetap nyaman di layar kecil. Purwarupa ini belum menjadi aplikasi
+            produksi.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -533,7 +551,7 @@ const tools = [
     <div class="shell">
       <div class="systems-grid">
         <div class="reveal">
-          <span class="eyebrow">03 / Sistem</span>
+          <span class="eyebrow">04 / Sistem</span>
           <h2 class="display">Ruang server <em>yang saya rawat.</em></h2>
           <p class="lede">
             Saya menjalankan dan merawat home server sendiri. CasaOS dan Docker jadi lapisan untuk
@@ -679,7 +697,7 @@ const tools = [
   <section class="contact-band" id="kontak">
     <div class="shell contact-inner">
       <div class="reveal">
-        <span class="eyebrow">04 / Kontak</span>
+        <span class="eyebrow">05 / Kontak</span>
         <h2 class="contact-title display">
           Mari bicara soal <em>yang sedang Anda bangun.</em>
         </h2>
