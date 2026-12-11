@@ -1,0 +1,91 @@
+# Portofolio Rakha Labib Sanjaya
+
+Situs portofolio statis dengan Astro, React, dan Tailwind. Visual utama berupa
+topologi server 3D (React Three Fiber). Lapisan 3D juga dipakai di seluruh
+halaman: kartu tautan melayang, media proyek yang miring mengikuti kursor,
+tumpukan layer server, sabuk peralatan, dan kartu kontak. Satu tombol 2D di
+header mematikan semua kedalaman itu dan menggantinya dengan tampilan datar
+yang setara.
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev
+```
+
+Astro berjalan di `http://localhost:4321`. Untuk build produksi:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Pemeriksaan
+
+```bash
+npm run check     # TypeScript dan diagnostik Astro
+npm run qa        # klik-through Playwright, tema, 2D/3D, mobile, konsol
+npm run qa:a11y   # axe-core, WCAG 2.0/2.1 AA, terang dan gelap
+```
+
+Skrip QA membutuhkan dev server yang sedang berjalan di port 4321.
+
+## Struktur
+
+- `src/pages/index.astro`: seluruh bagian halaman dan interaksi kecil.
+- `src/layouts/Base.astro`: tema awal tanpa flash, meta, JSON-LD, reveal.
+- `src/components/Header.astro`: navigasi, menu seluler, siklus tema, dan tombol
+  visual 2D/3D global.
+- `src/components/CommandPalette.astro`: pencarian bagian, tema, 2D/3D, tautan.
+- `src/components/visuals/HeroVisual.tsx`: pemilih 2D/3D, fallback WebGL,
+  pemuatan malas, dan jeda saat keluar layar.
+- `src/components/visuals/visual-mode.ts`: penyimpanan mode visual global yang
+  dipakai header, hero, dan command palette.
+- `src/components/visuals/StackCanvas.tsx`: adegan 3D.
+- `src/components/visuals/Topology2D.tsx`: diagram SVG alternatif.
+- `src/styles/global.css`: token warna, tipografi, kedalaman 3D, dan seluruh
+  tata letak.
+
+## Tema dan mode visual
+
+- `data-theme-mode` menyimpan pilihan `auto`, `light`, atau `dark` di
+  `localStorage` dengan kunci `theme-mode`. Mode `auto` mengikuti
+  `prefers-color-scheme`.
+- Tombol tema memulai dari `auto`, lalu berganti ke tema yang berlawanan dengan
+  tampilan saat ini agar setiap klik terlihat.
+- Mode visual disimpan di `localStorage` dengan kunci `visual-mode` dan
+  tercermin di `data-visual-mode` pada elemen `html`. Peramban tanpa WebGL dan
+  `prefers-reduced-motion` memakai 2D lebih dulu; perangkat kecil tetap memakai
+  3D selama WebGL tersedia.
+- Tombol visual di header mengubah seluruh halaman. Mode 2D juga mematikan
+  kemiringan kartu, orbit, dan tumpukan layer, bukan hanya canvas hero.
+
+## Kursor
+
+- Perangkat dengan pointer presisi dan tanpa `prefers-reduced-motion` memakai
+  kursor kustom: titik aksen yang menempel langsung pada pointer, cincin bidik
+  yang menyusul dengan jeda pendek, dan label mono pada kontrol tertentu.
+- Label muncul di tangkapan layar proyek (`Perbesar`), kartu tautan hero
+  (`Buka` atau `Lihat`), dan tombol salin email (`Salin`).
+- Cincin memakai dua lapis garis, tinta di dalam dan kertas di luar, supaya
+  tetap terbaca di kertas, bagian gelap, tombol aksen, dan gambar. Bagian
+  gelap mendeteksi permukaan lewat `data-cursor-surface` untuk membalik warna
+  garis, titik, dan label.
+- Saat dialog pratinjau atau pencarian terbuka, kursor kustom disembunyikan
+  dan kursor bawaan dikembalikan. Layar sentuh, perangkat tanpa hover, dan
+  `prefers-reduced-motion` selalu memakai kursor bawaan.
+
+## Interaksi
+
+- Tombol, tautan aksi, dan tombol ikon sedikit bergeser ke arah pointer
+  (efek magnet) lewat kelas `is-magnetic`.
+- Navigasi header menandai bagian yang sedang dibaca dengan `aria-current`
+  dan garis aksen, diperbarui saat halaman digulir.
+- Gambar proyek bergeser di dalam bingkai saat kartu dimiringkan, memberi
+  lapisan kedalaman tambahan.
+- Tangkapan layar proyek bisa dibuka sebagai pratinjau besar di dialog. Tombol
+  sebelumnya dan berikutnya, tombol panah kiri dan kanan, serta `Esc` bekerja
+  tanpa meninggalkan halaman. Tautan ke proyek tetap ada di dalam dialog.
+- Baris rak server bisa dipilih dengan klik atau tombol panah atas dan bawah.
+  Pilihan yang aktif ikut memutar pasangan kubus di atas rak.

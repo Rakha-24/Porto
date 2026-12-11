@@ -1,0 +1,383 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CommandPalette from "../components/CommandPalette.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Rakha Labib Sanjaya · Portofolio 2026",
+  description = "Portofolio Rakha Labib Sanjaya, pelajar RPL SMKN 1 Kertosono. Aplikasi web, home server Linux, dan rancangan antarmuka.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" data-theme-mode="auto" data-theme="light" data-visual-mode="2d">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2eee5" />
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add("js");
+        try {
+          const saved = localStorage.getItem("theme-mode");
+          const mode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
+          const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.themeMode = mode;
+          document.documentElement.dataset.theme = mode === "auto" ? (dark ? "dark" : "light") : mode;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+        const meta = document.querySelector('meta[name="theme-color"]');
+        meta?.setAttribute(
+          "content",
+          document.documentElement.dataset.theme === "dark" ? "#141311" : "#f2eee5"
+        );
+
+        try {
+          const savedVisual = localStorage.getItem("visual-mode");
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          let webgl = false;
+          try {
+            const probe = document.createElement("canvas");
+            webgl = Boolean(
+              window.WebGLRenderingContext &&
+                (probe.getContext("webgl2") || probe.getContext("webgl"))
+            );
+            probe.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+          } catch {
+            webgl = false;
+          }
+          document.documentElement.dataset.visualMode =
+            savedVisual === "2d" || savedVisual === "3d"
+              ? savedVisual
+              : reducedMotion || !webgl
+                ? "2d"
+                : "3d";
+        } catch {
+          document.documentElement.dataset.visualMode = "2d";
+        }
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Rakha Labib Sanjaya" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Rakha Labib Sanjaya",
+      description: "Pelajar Rekayasa Perangkat Lunak di SMKN 1 Kertosono. Membangun aplikasi web, merawat home server Linux, dan merancang antarmuka.",
+      address: { "@type": "PostalAddress", addressLocality: "Kertosono", addressRegion: "Jawa Timur", addressCountry: "ID" },
+      email: "mailto:rakha24ls@gmail.com",
+      sameAs: ["https://github.com/Rakha-24"],
+      knowsAbout: ["Web development", "Linux", "Docker", "UI design", "ESP32"],
+    })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <CommandPalette />
+
+    <div class="cursor" data-cursor aria-hidden="true">
+      <span class="cursor-ping" data-cursor-ping></span>
+      <span class="cursor-ring" data-cursor-ring>
+        <span class="cursor-tick cursor-tick-n"></span>
+        <span class="cursor-tick cursor-tick-s"></span>
+        <span class="cursor-tick cursor-tick-e"></span>
+        <span class="cursor-tick cursor-tick-w"></span>
+      </span>
+      <span class="cursor-dot"></span>
+      <span class="cursor-label" data-cursor-label></span>
+    </div>
+
+    <script>
+      const progress = document.querySelector<HTMLElement>(".scroll-progress");
+      const updateProgress = () => {
+        if (!progress) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+      };
+      updateProgress();
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+
+      // Any open dialog locks the page and compensates for the scrollbar
+      // so the layout does not jump when the native scrollbar disappears.
+      document.addEventListener(
+        "toggle",
+        (event) => {
+          if (!(event.target instanceof HTMLDialogElement)) return;
+          const open = Boolean(document.querySelector("dialog[open]"));
+          document.documentElement.classList.toggle("has-dialog", open);
+          if (open) {
+            const gap = window.innerWidth - document.documentElement.clientWidth;
+            document.documentElement.style.setProperty("--dialog-gap", `${gap}px`);
+          } else {
+            document.documentElement.style.removeProperty("--dialog-gap");
+          }
+        },
+        true
+      );
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
+      if (reduced || !("IntersectionObserver" in window)) {
+        revealItems.forEach((el) => el.classList.add("is-in"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-in");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      }
+
+      // Pointer-driven depth for cards and screens. The markup keeps its own
+      // resting angle, so 2D mode and touch devices simply stay flat.
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (finePointer && !reduced) {
+        const reset = (item: HTMLElement) => {
+          item.style.setProperty("--rx", "0deg");
+          item.style.setProperty("--ry", "0deg");
+          item.style.setProperty("--lift", "0px");
+          item.style.setProperty("--px", "0");
+          item.style.setProperty("--py", "0");
+        };
+        document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((item) => {
+          const max = Number(item.dataset.tilt) || 6;
+          reset(item);
+          item.addEventListener("pointermove", (event) => {
+            if (document.documentElement.dataset.visualMode !== "3d") return;
+            const rect = item.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width - 0.5;
+            const py = (event.clientY - rect.top) / rect.height - 0.5;
+            item.style.setProperty("--rx", `${(-py * max).toFixed(2)}deg`);
+            item.style.setProperty("--ry", `${(px * max).toFixed(2)}deg`);
+            item.style.setProperty("--lift", `${(-max * 0.8).toFixed(1)}px`);
+            item.style.setProperty("--px", px.toFixed(3));
+            item.style.setProperty("--py", py.toFixed(3));
+          });
+          item.addEventListener("pointerleave", () => reset(item));
+        });
+        window.addEventListener("visual-mode-change", () => {
+          if (document.documentElement.dataset.visualMode === "2d") {
+            document.querySelectorAll<HTMLElement>("[data-tilt]").forEach(reset);
+          }
+        });
+
+        // Controls lean toward the pointer. The offset is small on purpose so
+        // the label stays put while the surface answers the movement.
+        document.querySelectorAll<HTMLElement>(".btn, .cmd-trigger, .icon-btn, .brand").forEach((item) => {
+          item.classList.add("is-magnetic");
+          item.addEventListener("pointermove", (event) => {
+            const rect = item.getBoundingClientRect();
+            const dx = event.clientX - (rect.left + rect.width / 2);
+            const dy = event.clientY - (rect.top + rect.height / 2);
+            item.style.setProperty("--mag-x", `${Math.max(-5, Math.min(5, dx * 0.14)).toFixed(2)}px`);
+            item.style.setProperty("--mag-y", `${Math.max(-4, Math.min(4, dy * 0.18)).toFixed(2)}px`);
+          });
+          item.addEventListener("pointerleave", () => {
+            item.style.setProperty("--mag-x", "0px");
+            item.style.setProperty("--mag-y", "0px");
+          });
+        });
+      }
+
+      // Custom pointer: an exact dot, a trailing reticle, and a mono label on
+      // surfaces that open something. Touch and reduced-motion users keep the
+      // native pointer.
+      const cursorRoot = document.querySelector<HTMLElement>("[data-cursor]");
+      const cursorLabel = cursorRoot?.querySelector<HTMLElement>("[data-cursor-label]");
+      const cursorPing = cursorRoot?.querySelector<HTMLElement>("[data-cursor-ping]");
+
+      if (cursorRoot && cursorLabel && cursorPing && finePointer && !reduced) {
+        const htmlEl = document.documentElement;
+        const interactiveSelector =
+          "a, button, summary, [role='button'], input, textarea, select, [contenteditable='true'], [data-cursor-label]";
+        const dot = { x: 0, y: 0 };
+        const ring = { x: 0, y: 0 };
+        let hovered: HTMLElement | null = null;
+        let surface = "";
+        let frameId = 0;
+        let visible = false;
+
+        const writeDot = () => {
+          cursorRoot.style.setProperty("--dot-x", `${dot.x}px`);
+          cursorRoot.style.setProperty("--dot-y", `${dot.y}px`);
+          const labelX = Math.min(window.innerWidth - 120, dot.x + 26);
+          const labelY = Math.min(window.innerHeight - 32, dot.y + 20);
+          cursorRoot.style.setProperty("--label-x", `${labelX}px`);
+          cursorRoot.style.setProperty("--label-y", `${labelY}px`);
+        };
+
+        const writeRing = () => {
+          cursorRoot.style.setProperty("--ring-x", `${ring.x}px`);
+          cursorRoot.style.setProperty("--ring-y", `${ring.y}px`);
+        };
+
+        const write = () => {
+          writeDot();
+          writeRing();
+        };
+
+        let lastTime = 0;
+        const frame = (now: number) => {
+          const step = lastTime ? Math.min(48, now - lastTime) / 16.67 : 1;
+          lastTime = now;
+          const ease = 1 - Math.pow(0.4, step);
+          ring.x += (dot.x - ring.x) * ease;
+          ring.y += (dot.y - ring.y) * ease;
+          write();
+          if (Math.abs(dot.x - ring.x) < 0.2 && Math.abs(dot.y - ring.y) < 0.2) {
+            ring.x = dot.x;
+            ring.y = dot.y;
+            write();
+            frameId = 0;
+            lastTime = 0;
+            return;
+          }
+          frameId = requestAnimationFrame(frame);
+        };
+
+        const show = () => {
+          if (visible) return;
+          visible = true;
+          ring.x = dot.x;
+          ring.y = dot.y;
+          write();
+          htmlEl.classList.add("has-cursor");
+        };
+
+        const hide = () => {
+          visible = false;
+          htmlEl.classList.remove("has-cursor");
+        };
+
+        window.addEventListener(
+          "pointermove",
+          (event) => {
+            if (event.pointerType === "touch") return;
+            dot.x = event.clientX;
+            dot.y = event.clientY;
+            show();
+            writeDot();
+
+            const target = event.target instanceof Element ? event.target : null;
+            const next = (target?.closest(interactiveSelector) as HTMLElement | null) ?? null;
+            if (next !== hovered) {
+              hovered = next;
+              cursorRoot.classList.toggle("is-link", Boolean(next));
+              const label = next?.dataset.cursorLabel ?? "";
+              if (label) {
+                cursorLabel.textContent = label;
+                cursorRoot.classList.add("has-label");
+              } else {
+                cursorRoot.classList.remove("has-label");
+              }
+            }
+
+            const zone = (target?.closest("[data-cursor-surface]") as HTMLElement | null) ?? null;
+            const mode = zone?.dataset.cursorSurface ?? "light";
+            if (mode !== surface) {
+              surface = mode;
+              cursorRoot.dataset.surface = mode;
+            }
+
+            if (!frameId) frameId = requestAnimationFrame(frame);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          "pointerdown",
+          (event) => {
+            if (
+              event.pointerType === "touch" ||
+              !visible ||
+              htmlEl.classList.contains("has-dialog")
+            )
+              return;
+            cursorRoot.classList.add("is-pressed");
+            cursorPing.style.setProperty("--ping-x", `${event.clientX}px`);
+            cursorPing.style.setProperty("--ping-y", `${event.clientY}px`);
+            cursorPing.classList.remove("is-on");
+            void cursorPing.offsetWidth;
+            cursorPing.classList.add("is-on");
+          },
+          { passive: true }
+        );
+
+        window.addEventListener("pointerup", () => cursorRoot.classList.remove("is-pressed"), {
+          passive: true,
+        });
+        window.addEventListener("pointercancel", () => cursorRoot.classList.remove("is-pressed"));
+        document.documentElement.addEventListener("pointerleave", hide);
+        window.addEventListener("blur", hide);
+      }
+
+      // Section spy for the header navigation.
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link"));
+      const navSections = navLinks
+        .map((link) => document.querySelector<HTMLElement>(link.getAttribute("href") ?? ""))
+        .filter((section): section is HTMLElement => Boolean(section));
+      const updateActive = () => {
+        const line = window.innerHeight * 0.34;
+        let current = "";
+        navSections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= line) current = section.id;
+        });
+        navLinks.forEach((link) => {
+          if (link.getAttribute("href") === `#${current}`) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      updateActive();
+      window.addEventListener("scroll", updateActive, { passive: true });
+      window.addEventListener("resize", updateActive);
+
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+</style>

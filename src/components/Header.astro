@@ -1,0 +1,244 @@
+---
+const nav = [
+  { href: "#tentang", label: "Tentang", index: "01" },
+  { href: "#kerja", label: "Karya", index: "02" },
+  { href: "#sistem", label: "Sistem", index: "03" },
+  { href: "#kontak", label: "Kontak", index: "04" },
+];
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>Rakha Labib</span>
+      <span class="brand-sub" aria-hidden="true">/ 2026</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navigasi utama">
+      {nav.map((item) => (
+        <a class="nav-link" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button class="cmd-trigger" type="button" data-cmd-open>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4.2 4.2"></path>
+        </svg>
+        <span class="cmd-text">Cari</span>
+        <span class="sr-only">bagian, tautan, atau perintah</span>
+        <kbd class="kbd" aria-hidden="true">⌘K</kbd>
+      </button>
+
+      <button
+        class="icon-btn theme-toggle"
+        type="button"
+        id="theme-toggle"
+        aria-label="Ganti tema, saat ini otomatis mengikuti sistem"
+        title="Tema: otomatis mengikuti sistem"
+      >
+        <span class="theme-icon theme-icon-auto" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="7"></circle>
+            <path d="M12 5v14"></path>
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon-light" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3.4"></circle>
+            <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4 6.9 6.9M17.1 17.1l1.5 1.5M18.6 5.4 17.1 6.9M6.9 17.1 5.4 18.6"></path>
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon-dark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.3 8.3 0 1 0 10.4 10.4Z"></path>
+          </svg>
+        </span>
+        <span class="theme-label" data-theme-label>Otomatis</span>
+      </button>
+
+      <button
+        class="icon-btn visual-toggle"
+        type="button"
+        id="visual-toggle"
+        aria-pressed="false"
+        aria-label="Visual 2D aktif, ganti ke 3D"
+        title="Visual 2D, klik untuk 3D"
+      >
+        <span class="visual-icon visual-icon-3d" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 3 20 7.2v9.6L12 21 4 16.8V7.2Z"></path>
+            <path d="m4 7.2 8 4.4 8-4.4M12 11.6V21"></path>
+          </svg>
+        </span>
+        <span class="visual-icon visual-icon-2d" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="4" y="5" width="16" height="14"></rect>
+            <path d="M4 10h16M10 10v9"></path>
+          </svg>
+        </span>
+        <span class="visual-label" data-visual-label>2D</span>
+      </button>
+
+      <button
+        class="icon-btn mobile-toggle"
+        type="button"
+        id="mobile-toggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler" hidden>
+    <ul>
+      {nav.map((item) => (
+        <li>
+          <a href={item.href}>
+            <span>{item.label}</span>
+            <span class="mono">{item.index}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const modes = ["auto", "light", "dark"] as const;
+  type Mode = (typeof modes)[number];
+  const labels: Record<Mode, string> = {
+    auto: "Otomatis",
+    light: "Terang",
+    dark: "Gelap",
+  };
+  const ariaLabels: Record<Mode, string> = {
+    auto: "Ganti tema, saat ini otomatis mengikuti sistem",
+    light: "Ganti tema, saat ini terang",
+    dark: "Ganti tema, saat ini gelap",
+  };
+
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const label = document.querySelector<HTMLElement>("[data-theme-label]");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
+
+  const resolve = (mode: Mode) => (mode === "auto" ? (media.matches ? "dark" : "light") : mode);
+
+  const applyTheme = (mode: Mode, persist = true) => {
+    root.dataset.themeMode = mode;
+    const resolved = resolve(mode);
+    root.dataset.theme = resolved;
+    if (label) label.textContent = labels[mode];
+    if (button) {
+      button.setAttribute("aria-label", ariaLabels[mode]);
+      button.setAttribute("title", `Tema: ${labels[mode].toLowerCase()}${mode === "auto" ? " mengikuti sistem" : ""}`);
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("theme-mode", mode);
+      } catch {
+        /* storage can be unavailable */
+      }
+    }
+    themeColor?.setAttribute("content", resolved === "dark" ? "#141311" : "#f2eee5");
+    window.dispatchEvent(new CustomEvent("themechange", { detail: { mode, resolved } }));
+  };
+
+  const stored = (() => {
+    try {
+      const value = localStorage.getItem("theme-mode");
+      return value === "light" || value === "dark" || value === "auto" ? value : "auto";
+    } catch {
+      return "auto";
+    }
+  })();
+
+  applyTheme(stored as Mode, false);
+
+  button?.addEventListener("click", () => {
+    const current = (root.dataset.themeMode as Mode) || "auto";
+    const system = resolve("auto");
+    // Start from auto, then flip to the opposite of what is on screen so the
+    // first click always changes something visible.
+    const order: Mode[] =
+      system === "dark" ? ["auto", "light", "dark"] : ["auto", "dark", "light"];
+    const index = order.indexOf(current);
+    applyTheme(order[(index + 1) % order.length]);
+  });
+
+  media.addEventListener("change", () => {
+    if (root.dataset.themeMode === "auto") applyTheme("auto", false);
+  });
+
+  window.addEventListener("set-theme", (event) => {
+    const mode = (event as CustomEvent<{ mode: Mode }>).detail?.mode;
+    if (mode && modes.includes(mode)) applyTheme(mode);
+  });
+
+  const visualButton = document.getElementById("visual-toggle");
+  const visualLabel = document.querySelector<HTMLElement>("[data-visual-label]");
+  const syncVisual = () => {
+    const mode = root.dataset.visualMode === "3d" ? "3d" : "2d";
+    const other = mode === "3d" ? "2D" : "3D";
+    if (visualLabel) visualLabel.textContent = mode.toUpperCase();
+    visualButton?.setAttribute("aria-pressed", String(mode === "3d"));
+    visualButton?.setAttribute(
+      "aria-label",
+      `Visual ${mode.toUpperCase()} aktif, ganti ke ${other}`
+    );
+    visualButton?.setAttribute("title", `Visual ${mode.toUpperCase()}, klik untuk ${other}`);
+  };
+
+  syncVisual();
+
+  visualButton?.addEventListener("click", () => {
+    const current = root.dataset.visualMode === "3d" ? "3d" : "2d";
+    const next = current === "3d" ? "2d" : "3d";
+    root.dataset.visualMode = next;
+    try {
+      localStorage.setItem("visual-mode", next);
+    } catch {
+      /* storage can be unavailable */
+    }
+    window.dispatchEvent(new CustomEvent("set-visual-mode", { detail: { mode: next } }));
+    syncVisual();
+  });
+
+  window.addEventListener("visual-mode-change", syncVisual);
+
+  const toggle = document.getElementById("mobile-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  const closeNav = () => {
+    if (!mobileNav || !toggle) return;
+    mobileNav.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Buka menu navigasi");
+  };
+
+  toggle?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const open = mobileNav.hidden;
+    mobileNav.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+  });
+
+  mobileNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeNav();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900) closeNav();
+  });
+</script>

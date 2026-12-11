@@ -1,0 +1,274 @@
+<dialog class="cmd-dialog" id="cmd-dialog" aria-labelledby="cmd-title">
+  <h2 id="cmd-title" class="sr-only">Pencarian dan perintah</h2>
+  <div class="cmd-head">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5"></circle>
+      <path d="m16 16 4.2 4.2"></path>
+    </svg>
+    <label class="sr-only" for="cmd-input">Cari bagian, tautan, atau perintah</label>
+    <input
+      id="cmd-input"
+      type="search"
+      placeholder="Cari bagian atau perintah"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button class="icon-btn" type="button" id="cmd-close" aria-label="Tutup pencarian" style="width:2.25rem;height:2.25rem;">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Hasil pencarian">
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#tentang">
+        <span>Tentang Rakha</span><span class="cmd-kind">Bagian</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#kerja">
+        <span>Karya</span><span class="cmd-kind">Bagian</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#sistem">
+        <span>Ruang server</span><span class="cmd-kind">Bagian</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="section" data-value="#kontak">
+        <span>Kontak</span><span class="cmd-kind">Bagian</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="theme" data-value="auto">
+        <span>Tema: ikuti sistem</span><span class="cmd-kind">Tampilan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="theme" data-value="light">
+        <span>Tema: terang</span><span class="cmd-kind">Tampilan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="theme" data-value="dark">
+        <span>Tema: gelap</span><span class="cmd-kind">Tampilan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="visual" data-value="3d">
+        <span>Visual: 3D untuk halaman</span><span class="cmd-kind">Tampilan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="visual" data-value="2d">
+        <span>Visual: 2D untuk halaman</span><span class="cmd-kind">Tampilan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="copy-email">
+        <span>Salin email</span><span class="cmd-kind">Tindakan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://github.com/Rakha-24">
+        <span>GitHub, Rakha-24</span><span class="cmd-kind">Tautan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://sigap-flame-eight.vercel.app/">
+        <span>SIGAP, situs langsung</span><span class="cmd-kind">Tautan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://github.com/Rakha-24/school-website">
+        <span>school-website, GitHub</span><span class="cmd-kind">Tautan</span>
+      </button>
+    </li>
+    <li role="presentation">
+      <button type="button" role="option" aria-selected="false" data-action="external" data-value="https://github.com/Rakha-24/bengkel">
+        <span>bengkel, GitHub</span><span class="cmd-kind">Tautan</span>
+      </button>
+    </li>
+  </ul>
+
+  <p class="cmd-empty" id="cmd-empty" hidden> Tidak ada hasil. Coba kata lain.</p>
+
+  <div class="cmd-foot">
+    <span>↑ ↓ untuk memilih</span>
+    <span>↵ untuk membuka</span>
+    <span>Esc untuk menutup</span>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("cmd-dialog") as HTMLDialogElement | null;
+  const input = document.getElementById("cmd-input") as HTMLInputElement | null;
+  const list = document.getElementById("cmd-list");
+  const empty = document.getElementById("cmd-empty");
+  const close = document.getElementById("cmd-close");
+  const options = Array.from(
+    list?.querySelectorAll<HTMLButtonElement>("[data-action]") ?? []
+  );
+  let active = 0;
+  let lastTrigger: HTMLElement | null = null;
+
+  const visibleOptions = () =>
+    options.filter((option) => option.parentElement?.hidden !== true);
+
+  const setActive = (index: number) => {
+    const visible = visibleOptions();
+    if (!visible.length) return;
+    active = (index + visible.length) % visible.length;
+    visible.forEach((option, i) => {
+      const isActive = i === active;
+      option.dataset.active = isActive ? "true" : "false";
+      option.setAttribute("aria-selected", String(isActive));
+    });
+    visible[active]?.scrollIntoView({ block: "nearest" });
+  };
+
+  const filter = () => {
+    const query = (input?.value ?? "").trim().toLowerCase();
+    options.forEach((option) => {
+      const matches = option.textContent?.toLowerCase().includes(query) ?? true;
+      if (option.parentElement) option.parentElement.hidden = !matches;
+    });
+    const visible = visibleOptions();
+    if (empty) empty.hidden = visible.length > 0;
+    active = 0;
+    setActive(0);
+  };
+
+  const open = (trigger?: HTMLElement) => {
+    if (!dialog) return;
+    lastTrigger = trigger ?? (document.activeElement as HTMLElement);
+    if (input) input.value = "";
+    filter();
+    dialog.showModal();
+    window.setTimeout(() => input?.focus(), 20);
+  };
+
+  const closeDialog = () => {
+    if (!dialog?.open) return;
+    dialog.close();
+    lastTrigger?.focus();
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-cmd-open]").forEach((button) => {
+    button.addEventListener("click", () => open(button));
+  });
+
+  input?.addEventListener("input", filter);
+
+  input?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActive(active + 1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActive(active - 1);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      visibleOptions()[active]?.click();
+    }
+  });
+
+  list?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActive(active + 1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActive(active - 1);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      visibleOptions()[active]?.click();
+    }
+  });
+
+  close?.addEventListener("click", closeDialog);
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+
+  options.forEach((option) => {
+    option.addEventListener("mouseenter", () => {
+      const visible = visibleOptions();
+      const visibleIndex = visible.indexOf(option);
+      if (visibleIndex >= 0) setActive(visibleIndex);
+    });
+    option.addEventListener("click", () => {
+      const action = option.dataset.action;
+      const value = option.dataset.value ?? "";
+
+      if (action === "section") {
+        closeDialog();
+        const target = document.querySelector<HTMLElement>(value);
+        if (target) {
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+        }
+      } else if (action === "theme") {
+        closeDialog();
+        window.dispatchEvent(new CustomEvent("set-theme", { detail: { mode: value } }));
+      } else if (action === "visual") {
+        closeDialog();
+        window.dispatchEvent(new CustomEvent("set-visual-mode", { detail: { mode: value } }));
+      } else if (action === "copy-email") {
+        closeDialog();
+        const email = "rakha24ls@gmail.com";
+        const status = document.getElementById("copy-status");
+        const done = () => {
+          if (status) status.textContent = "Email disalin ke papan klip.";
+        };
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(email).then(done).catch(() => {
+            if (status) status.textContent = "Penyalinan gagal. Gunakan tautan email di bagian kontak.";
+          });
+        } else if (status) {
+          status.textContent = "Penyalinan tidak didukung peramban ini.";
+        }
+      } else if (action === "external") {
+        closeDialog();
+        window.open(value, "_blank", "noopener,noreferrer");
+      }
+    });
+  });
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Escape" && dialog?.open) {
+        event.preventDefault();
+        closeDialog();
+      }
+    },
+    true
+  );
+
+  dialog?.addEventListener("close", () => {
+    lastTrigger?.focus();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    const target = event.target as HTMLElement | null;
+    const typing =
+      target?.tagName === "INPUT" ||
+      target?.tagName === "TEXTAREA" ||
+      target?.isContentEditable;
+    const isOpenShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+    if (isOpenShortcut) {
+      event.preventDefault();
+      if (dialog?.open) closeDialog();
+      else open();
+    } else if (event.key === "/" && !typing && !dialog?.open) {
+      event.preventDefault();
+      open();
+    }
+  });
+</script>

@@ -1,0 +1,985 @@
+---
+import { Image, getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import HeroVisual from "../components/visuals/HeroVisual";
+import portrait from "../assets/portrait.png";
+import sigapShot from "../assets/projects/sigap.png";
+import homeserverShot from "../assets/projects/homeserver.png";
+import healthmindShot from "../assets/projects/healthmind.png";
+
+const shots = await Promise.all([
+  getImage({ src: sigapShot, width: 1366, format: "webp", quality: 90 }),
+  getImage({ src: homeserverShot, width: 1366, format: "webp", quality: 90 }),
+  getImage({ src: healthmindShot, width: 1366, format: "webp", quality: 90 }),
+]);
+
+const layers = [  {
+    index: "01",
+    name: "CasaOS",
+    tech: "Manajemen",
+    detail:
+      "Antarmuka untuk memantau dan mengelola layanan rumah: penyimpanan, aplikasi, dan status host dari satu tempat.",
+    tags: ["CasaOS", "Dashboard"],
+  },
+  {
+    index: "02",
+    name: "Docker",
+    tech: "Kontainer",
+    detail:
+      "Layanan berjalan sebagai kontainer terpisah, jadi pembaruan satu aplikasi tidak mengganggu yang lain.",
+    tags: ["Docker", "Isolasi"],
+  },
+  {
+    index: "03",
+    name: "Linux",
+    tech: "Sistem operasi",
+    detail:
+      "Ubuntu sebagai dasar. Pembaruan, izin, dan pemantauan resource dikerjakan langsung di host.",
+    tags: ["Ubuntu", "Terminal"],
+  },
+  {
+    index: "04",
+    name: "Jaringan lokal",
+    tech: "Akses",
+    detail:
+      "Layanan diakses dari perangkat lain di jaringan rumah, dengan alamat IP lokal dan port yang diatur sendiri.",
+    tags: ["LAN", "Port"],
+  },
+];
+
+const tools = [
+  "PHP",
+  "Python",
+  "Java",
+  "HTML / CSS",
+  "Linux",
+  "Docker",
+  "CasaOS",
+  "ESP32",
+  "Raspberry Pi",
+  "Next.js",
+  "Supabase",
+  "TypeScript",
+];
+---
+
+<Base>
+  <section class="hero" id="top">
+    <div class="shell">
+      <div class="hero-meta">
+        <span>Portofolio 2026</span>
+        <span>Kertosono, Jawa Timur</span>
+        <span>Pelajar RPL, SMKN 1 Kertosono</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title display">
+            <span class="hero-line"><span>Rakha Labib</span></span>
+            <span class="hero-line"><span><em>Sanjaya</em></span></span>
+          </h1>
+
+          <p class="lede hero-copy">
+            Saya membangun aplikasi web, merawat <strong>home server Linux</strong>, dan merancang
+            antarmuka. Dari konfigurasi server sampai detail tampilan.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kerja">
+              Lihat karya
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6"></path>
+              </svg>
+            </a>
+            <a class="text-link" href="https://github.com/Rakha-24" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a class="text-link" href="mailto:rakha24ls@gmail.com">Email</a>
+          </div>
+
+          <p class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Terbuka untuk proyek dan kolaborasi
+          </p>
+
+          <div class="hero-facts" aria-label="Bidang kerja">
+            <span class="tag">Web</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Docker</span>
+            <span class="tag">IoT</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <div class="orbit" aria-hidden="true">
+              <span class="orbit-ring orbit-ring-outer"></span>
+              <span class="orbit-ring orbit-ring-inner"></span>
+              <span class="orbit-node orbit-node-a"></span>
+              <span class="orbit-node orbit-node-b"></span>
+              <span class="orbit-node orbit-node-c"></span>
+            </div>
+            <HeroVisual client:load />
+          </div>
+
+          <nav class="artifact-deck" aria-label="Tautan cepat">
+            <a
+              class="artifact"
+              data-cursor-label="Buka"
+              href="https://sigap-flame-eight.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-tilt="9"
+              style="--rx-base: 4deg; --ry-base: -9deg"
+            >
+              <span class="artifact-top">
+                <span class="artifact-state" aria-hidden="true"></span>
+                SIGAP
+                <span class="artifact-index">01</span>
+              </span>
+              <span class="artifact-body">
+                <strong>Live</strong>
+                <span class="artifact-sub">Sistem helpdesk</span>
+              </span>
+              <span class="artifact-foot">
+                Buka aplikasi
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8"></path>
+                </svg>
+              </span>
+            </a>
+
+            <a
+              class="artifact"
+              data-cursor-label="Buka"
+              href="https://github.com/Rakha-24"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-tilt="9"
+              style="--rx-base: 5deg; --ry-base: 4deg"
+            >
+              <span class="artifact-top">
+                <span class="artifact-state" aria-hidden="true"></span>
+                GITHUB
+                <span class="artifact-index">02</span>
+              </span>
+              <span class="artifact-body">
+                <strong>Kode</strong>
+                <span class="artifact-sub">Repositori publik</span>
+              </span>
+              <span class="artifact-foot">
+                Lihat profil
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8"></path>
+                </svg>
+              </span>
+            </a>
+
+            <a
+              class="artifact"
+              data-cursor-label="Lihat"
+              href="#sistem"
+              data-tilt="9"
+              style="--rx-base: 3deg; --ry-base: 8deg"
+            >
+              <span class="artifact-top">
+                <span class="artifact-state" aria-hidden="true"></span>
+                SERVER
+                <span class="artifact-index">03</span>
+              </span>
+              <span class="artifact-body">
+                <strong>Rumah</strong>
+                <span class="artifact-sub">Ubuntu / Docker</span>
+              </span>
+              <span class="artifact-foot">
+                Lihat sistem
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8"></path>
+                </svg>
+              </span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tentang">
+    <div class="shell">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="portrait-frame" data-tilt="5" style="--rx-base: 2.2deg; --ry-base: -4.2deg">
+            <Image
+              src={portrait}
+              alt="Foto Rakha Labib Sanjaya"
+              widths={[360, 520, 720]}
+              sizes="(max-width: 900px) 80vw, 34vw"
+              format="webp"
+              quality={85}
+            />
+            <div class="portrait-caption">
+              <span>Kertosono, 2026</span>
+              <span>RPL / SMKN 1 Kertosono</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy reveal" style="--reveal-delay: 100ms">
+          <span class="eyebrow">01 / Tentang</span>
+          <h2 class="display" style="font-size:clamp(2.3rem,4.4vw,4rem);margin:0.65rem 0 1.35rem">
+            Belajar dengan <em>membangun yang nyata.</em>
+          </h2>
+          <p>
+            Saya <strong>Rakha Labib Sanjaya</strong>, pelajar jurusan Rekayasa Perangkat Lunak di
+            SMKN 1 Kertosono. Saya lebih nyaman menyelesaikan satu masalah kecil sampai benar-benar
+            jalan daripada membaca sepuluh tutorial.
+          </p>
+          <p>
+            Karena itu saya mengerjakan proyek dari dua sisi: menulis kode aplikasi, lalu
+            menyiapkan server tempat aplikasi itu berjalan. Dari kebiasaan itu saya belajar soal
+            performa, keamanan, dan hal yang baru terlihat ketika sistem dipakai orang lain.
+          </p>
+
+          <dl class="about-facts">
+            <div>
+              <dt>Umur</dt>
+              <dd>17 tahun</dd>
+            </div>
+            <div>
+              <dt>Jurusan</dt>
+              <dd>Rekayasa Perangkat Lunak</dd>
+            </div>
+            <div>
+              <dt>Server</dt>
+              <dd>Ubuntu, CasaOS, Docker</dd>
+            </div>
+            <div>
+              <dt>Perangkat</dt>
+              <dd>ESP32, Wemos, Raspberry Pi</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-row">
+          <span class="date">Nov 2026</span>
+          <div>
+            <div class="title">Bootcamp LKS Bidang Web Technology</div>
+            <p class="place">PT Universal Big Data (UBIG) Malang</p>
+          </div>
+          <p class="note">Pelatihan intensif web technology untuk menyiapkan lomba.</p>
+        </div>
+        <div class="timeline-row">
+          <span class="date">Apr 2026</span>
+          <div>
+            <div class="title">Peningkatan Kompetensi Digital dan Pengembangan Berbasis IT</div>
+            <p class="place">UPT PTKK Dinas Pendidikan Provinsi Jawa Timur</p>
+          </div>
+          <p class="note">Materi web desain dan praktik antarmuka.</p>
+        </div>
+        <div class="timeline-row">
+          <span class="date">1-2 Okt 2025</span>
+          <div>
+            <div class="title">Pelatihan Teknologi Informasi dan Komunikasi bagi Murid</div>
+            <p class="place">UPT TIKP Dinas Pendidikan Provinsi Jawa Timur</p>
+          </div>
+          <p class="note">Dasar teknologi informasi dan komunikasi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kerja">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">02 / Karya</span>
+          <h2 class="display">Yang saya bangun, <em>dan buktinya.</em></h2>
+        </div>
+        <p class="lede">
+          Tiga proyek dengan tangkapan layar asli, ditambah dua pekerjaan lain yang bisa dibuka
+          langsung di GitHub.
+        </p>
+      </div>
+
+      <article class="project reveal">
+        <button
+          class="project-media"
+          type="button"
+          data-lightbox
+          data-cursor-label="Perbesar"
+          data-full={shots[0].src}
+          data-title="SIGAP, sistem helpdesk"
+          data-kicker="Aplikasi web"
+          data-alt="Halaman utama SIGAP, sistem helpdesk, dengan ringkasan tiket dan status SLA"
+          data-href="https://sigap-flame-eight.vercel.app/"
+          data-href-label="Buka SIGAP"
+          data-tilt="6"
+          style="--rx-base: 2.4deg; --ry-base: -3deg"
+          aria-label="Perbesar tangkapan layar SIGAP"
+        >
+          <Image
+            src={sigapShot}
+            alt=""
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 900px) 100vw, 56vw"
+            format="webp"
+            quality={82}
+          />
+          <span class="media-expand" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path>
+            </svg>
+          </span>
+          <span class="media-index" aria-hidden="true" data-index="01 / WEB APP"></span>
+        </button>
+
+        <div>
+          <span class="project-kicker">Aplikasi web</span>
+          <h3>SIGAP, sistem helpdesk</h3>
+          <p>
+            Pelaporan gangguan dalam satu alur. Tiket masuk lewat form publik, diurutkan sesuai
+            prioritas, dilacak sampai selesai, lalu dievaluasi lewat analitik SLA.
+          </p>
+          <dl class="project-meta">
+            <div>
+              <dt>Stack</dt>
+              <dd>PHP, basis data, antarmuka web</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Berjalan di domain sendiri</dd>
+            </div>
+          </dl>
+          <div class="project-actions">
+            <a
+              class="btn btn-ghost btn-small"
+              href="https://sigap-flame-eight.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka SIGAP
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <button
+          class="project-media"
+          type="button"
+          data-lightbox
+          data-cursor-label="Perbesar"
+          data-full={shots[1].src}
+          data-title="Home server"
+          data-kicker="Infrastruktur"
+          data-alt="Dasbor CasaOS di home server dengan status CPU, RAM, penyimpanan, dan daftar aplikasi"
+          data-href="#sistem"
+          data-href-label="Lihat ruang server"
+          data-tilt="6"
+          style="--rx-base: 2deg; --ry-base: 2.8deg"
+          aria-label="Perbesar tangkapan layar home server"
+        >
+          <Image
+            src={homeserverShot}
+            alt=""
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 900px) 100vw, 56vw"
+            format="webp"
+            quality={82}
+          />
+          <span class="media-expand" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path>
+            </svg>
+          </span>
+          <span class="media-index" aria-hidden="true" data-index="02 / INFRASTRUKTUR"></span>
+        </button>
+
+        <div>
+          <span class="project-kicker">Infrastruktur</span>
+          <h3>Home server</h3>
+          <p>
+            Infrastruktur komputasi pribadi berbasis CasaOS dan Docker. Penyimpanan data, otomasi,
+            dan pusat layanan jaringan yang saya jalankan serta rawat sendiri.
+          </p>
+          <dl class="project-meta">
+            <div>
+              <dt>Stack</dt>
+              <dd>CasaOS, Docker, Linux</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Berjalan, dipakai harian</dd>
+            </div>
+          </dl>
+          <div class="project-actions">
+            <a class="text-link" href="#sistem">Lihat ruang server</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <button
+          class="project-media"
+          type="button"
+          data-lightbox
+          data-cursor-label="Perbesar"
+          data-full={shots[2].src}
+          data-title="HealthMind"
+          data-kicker="Desain antarmuka"
+          data-alt="Halaman utama HealthMind, platform edukasi kesehatan dengan modul interaktif"
+          data-tilt="6"
+          style="--rx-base: 2.4deg; --ry-base: -2.4deg"
+          aria-label="Perbesar tangkapan layar HealthMind"
+        >
+          <Image
+            src={healthmindShot}
+            alt=""
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 900px) 100vw, 56vw"
+            format="webp"
+            quality={82}
+          />
+          <span class="media-expand" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"></path>
+            </svg>
+          </span>
+          <span class="media-index" aria-hidden="true" data-index="03 / UI UX"></span>
+        </button>
+
+        <div>
+          <span class="project-kicker">Desain antarmuka</span>
+          <h3>HealthMind</h3>
+          <p>
+            Rancangan antarmuka aplikasi edukasi kesehatan. Alur belajar dan penyajian materi
+            disusun sebagai purwarupa sebelum masuk ke tahap pengembangan.
+          </p>
+          <dl class="project-meta">
+            <div>
+              <dt>Metode</dt>
+              <dd>Purwarupa, hierarki, tipografi</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Selesai</dd>
+            </div>
+          </dl>
+          <details class="note">
+            <summary>
+              <span>Catatan desain</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="note-body">
+              Fokusnya ada di dua hal: hierarki materi supaya pengguna tahu harus membaca apa
+              dulu, dan tipografi yang tetap nyaman di layar kecil. Purwarupa ini belum menjadi
+              aplikasi produksi.
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <div class="other-projects reveal">
+        <h3>Proyek lain</h3>
+        <ul class="other-list">
+          <li>
+            <span class="index">04</span>
+            <div>
+              <strong>school-website</strong>
+              <span class="desc">
+                Website SMK Taruna Sains Kediri. Laravel 12 dengan PostgreSQL, terpasang di Vercel.
+              </span>
+            </div>
+            <a href="https://github.com/Rakha-24/school-website" target="_blank" rel="noopener noreferrer" aria-label="Buka repositori school-website di GitHub">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <span class="index">05</span>
+            <div>
+              <strong>bengkel</strong>
+              <span class="desc">Platform multi-tenant untuk bengkel. Next.js, Supabase, dan TypeScript.</span>
+            </div>
+            <a href="https://github.com/Rakha-24/bengkel" target="_blank" rel="noopener noreferrer" aria-label="Buka repositori bengkel di GitHub">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="Prinsip kerja">
+    <div class="shell statement-inner reveal">
+      <span class="eyebrow">Catatan</span>
+      <div class="statement-body">
+        <blockquote class="statement-quote display">
+          Satu masalah kecil yang <em>benar-benar jalan</em> lebih berharga daripada sepuluh tutorial.
+        </blockquote>
+        <div class="statement-foot">
+          <span class="statement-rule" aria-hidden="true"></span>
+          <p class="statement-note">Prinsip yang saya pakai saat belajar dan mengerjakan proyek.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section systems-band" id="sistem" data-cursor-surface="dark">
+    <div class="shell">
+      <div class="systems-grid">
+        <div class="reveal">
+          <span class="eyebrow">03 / Sistem</span>
+          <h2 class="display">Ruang server <em>yang saya rawat.</em></h2>
+          <p class="lede">
+            Saya menjalankan dan merawat home server sendiri. CasaOS dan Docker jadi lapisan untuk
+            penyimpanan, otomasi, dan layanan jaringan yang dipakai harian.
+          </p>
+
+          <dl class="systems-side">
+            <div class="systems-fact">
+              <dt>Fokus</dt>
+              <dd>Web, Linux, dan IoT</dd>
+            </div>
+            <div class="systems-fact">
+              <dt>Host</dt>
+              <dd>Ubuntu</dd>
+            </div>
+            <div class="systems-fact">
+              <dt>Manajemen</dt>
+              <dd>CasaOS dan Docker</dd>
+            </div>
+            <div class="systems-fact">
+              <dt>Perangkat</dt>
+              <dd>ESP32, Wemos D1 Mini, Raspberry Pi</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="reveal" style="--reveal-delay: 120ms">
+          <div class="stack-scene" data-layer="0">
+            <span class="stack-axis" aria-hidden="true">Rack / Y &middot; Z</span>
+            <div class="stack-cube" aria-hidden="true">
+              <div class="cube-pair">
+                <div class="cube cube-small">
+                  <span class="cube-face cube-front"></span>
+                  <span class="cube-face cube-back"></span>
+                  <span class="cube-face cube-right"></span>
+                  <span class="cube-face cube-left"></span>
+                  <span class="cube-face cube-top"></span>
+                  <span class="cube-face cube-bottom"></span>
+                </div>
+                <div class="cube cube-main">
+                  <span class="cube-face cube-front"></span>
+                  <span class="cube-face cube-back"></span>
+                  <span class="cube-face cube-right"></span>
+                  <span class="cube-face cube-left"></span>
+                  <span class="cube-face cube-top"></span>
+                  <span class="cube-face cube-bottom"></span>
+                </div>
+              </div>
+              <span class="cube-label">Container / OCI</span>
+            </div>
+            <div class="stack-diagram">
+              <div class="rack-bar" aria-hidden="true">
+                <span class="rack-led"></span>
+                <span class="rack-led"></span>
+                <span class="rack-led"></span>
+                <span class="rack-unit">04 / Unit</span>
+              </div>
+              <div class="rack-list">
+                {layers.map((layer, index) => (
+                  <button
+                    class="stack-layer"
+                    type="button"
+                    data-layer-index={index}
+                    aria-expanded={index === 0 ? "true" : "false"}
+                    aria-controls="stack-detail"
+                  >
+                    <span class="layer-index">{layer.index}</span>
+                    <span class="layer-name">{layer.name}</span>
+                    <span class="layer-tech">{layer.tech}</span>
+                  </button>
+                ))}
+              </div>
+              <div class="stack-detail" id="stack-detail" aria-live="polite">
+                {layers[0].detail}
+                <div class="stack-foot">
+                  {layers[0].tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="section-head reveal" style="margin-bottom:2rem">
+        <div>
+          <span class="eyebrow">Peralatan</span>
+          <h2 class="display">Alat yang benar-benar saya pakai.</h2>
+        </div>
+        <p class="lede">
+          Bukan daftar semua yang pernah saya lihat. Ini yang saya gunakan untuk membangun dan
+          merawat proyek.
+        </p>
+      </div>
+
+      <div class="tool-belt reveal" aria-hidden="true">
+        <div class="tool-belt-track">
+          <span class="belt-set">
+            {tools.map((tool) => <span class="tool-chip">{tool}</span>)}
+          </span>
+          <span class="belt-set">
+            {tools.map((tool) => <span class="tool-chip">{tool}</span>)}
+          </span>
+        </div>
+      </div>
+
+      <div class="ledger reveal">
+        <div class="ledger-col">
+          <h3>Bahasa dan web</h3>
+          <ul class="ledger-list">
+            <li><span class="tool">PHP</span><span class="use">Aplikasi web, CRUD</span></li>
+            <li><span class="tool">Python</span><span class="use">Skrip dan otomasi</span></li>
+            <li><span class="tool">Java</span><span class="use">Pemrograman OOP</span></li>
+            <li><span class="tool">HTML dan CSS</span><span class="use">Layout responsif</span></li>
+          </ul>
+        </div>
+        <div class="ledger-col">
+          <h3>Sistem dan infrastruktur</h3>
+          <ul class="ledger-list">
+            <li><span class="tool">Linux</span><span class="use">Ubuntu, Kali, CachyOS</span></li>
+            <li><span class="tool">Docker</span><span class="use">Kontainer dan deployment</span></li>
+            <li><span class="tool">CasaOS</span><span class="use">Manajemen home server</span></li>
+            <li><span class="tool">Jaringan</span><span class="use">Layanan lokal</span></li>
+          </ul>
+        </div>
+        <div class="ledger-col">
+          <h3>Perangkat dan IoT</h3>
+          <ul class="ledger-list">
+            <li><span class="tool">ESP32</span><span class="use">Otomatisasi sensor</span></li>
+            <li><span class="tool">Wemos D1 Mini</span><span class="use">Prototipe cepat</span></li>
+            <li><span class="tool">Raspberry Pi</span><span class="use">Server dan controller</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-band" id="kontak">
+    <div class="shell contact-inner">
+      <div class="reveal">
+        <span class="eyebrow">04 / Kontak</span>
+        <h2 class="contact-title display">
+          Mari bicara soal <em>yang sedang Anda bangun.</em>
+        </h2>
+      </div>
+
+      <div class="contact-grid reveal" style="--reveal-delay: 100ms">
+        <div>
+          <p class="lede" style="max-width:34rem">
+            Terbuka untuk proyek kecil, kolaborasi, atau pertanyaan seputar pengembangan web dan
+            pengelolaan server.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:rakha24ls@gmail.com">Kirim email</a>
+            <button
+              class="btn btn-ghost"
+              type="button"
+              id="copy-email"
+              data-email="rakha24ls@gmail.com"
+              data-cursor-label="Salin"
+            >
+              Salin alamat
+            </button>
+          </div>
+          <p class="copy-status" id="copy-status" aria-live="polite"></p>
+        </div>
+
+        <div
+          class="contact-links"
+          data-tilt="5"
+          style="--rx-base: 2deg; --ry-base: 4deg"
+        >
+          <span class="label">Langsung</span>
+          <a href="mailto:rakha24ls@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="1.5"></rect>
+              <path d="m4 6 8 6.5L20 6"></path>
+            </svg>
+            rakha24ls@gmail.com
+          </a>
+          <a href="https://github.com/Rakha-24" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 19c-4 1.4-4-2.1-5.5-2.6M15 21v-3.4c0-1 .1-1.4-.5-2 2.3-.3 4.6-1.1 4.6-5a3.9 3.9 0 0 0-1.1-2.7 3.6 3.6 0 0 0-.1-2.7s-.9-.3-2.9 1.1a10 10 0 0 0-5.2 0C7.8 2.9 6.9 3.2 6.9 3.2a3.6 3.6 0 0 0-.1 2.7A3.9 3.9 0 0 0 5.7 8.6c0 3.9 2.3 4.7 4.6 5-.5.5-.6 1-.5 1.9V21"></path>
+            </svg>
+            github.com/Rakha-24
+          </a>
+          <span class="label" style="margin-top:0.4rem">Lokasi</span>
+          <span class="mono" style="color:var(--ink-soft)">Kertosono, Jawa Timur, Indonesia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <div class="lightbox-step">
+        <button
+          class="icon-btn"
+          type="button"
+          data-lightbox-prev
+          aria-label="Tangkapan layar sebelumnya"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5 8 12l7 7"></path>
+          </svg>
+        </button>
+        <span class="lightbox-count" data-lightbox-count>01 / 03</span>
+        <button
+          class="icon-btn"
+          type="button"
+          data-lightbox-next
+          aria-label="Tangkapan layar berikutnya"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+      <button class="icon-btn lightbox-close" type="button" data-lightbox-close aria-label="Tutup pratinjau">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <figure class="lightbox-figure">
+      <img data-lightbox-image alt="" />
+      <figcaption class="lightbox-caption">
+        <div>
+          <span class="lightbox-kicker" data-lightbox-kicker></span>
+          <strong id="lightbox-title" data-lightbox-title></strong>
+        </div>
+        <a class="text-link" data-lightbox-link target="_blank" rel="noopener noreferrer"></a>
+      </figcaption>
+    </figure>
+  </dialog>
+
+</Base>
+
+<script>
+  const stackButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".stack-layer")
+  );
+  const detail = document.getElementById("stack-detail");
+  const stackScene = document.querySelector<HTMLElement>(".stack-scene");
+  const rackList = document.querySelector<HTMLElement>(".rack-list");
+  const layerData = [
+    {
+      detail:
+        "Antarmuka untuk memantau dan mengelola layanan rumah: penyimpanan, aplikasi, dan status host dari satu tempat.",
+      tags: ["CasaOS", "Dashboard"],
+    },
+    {
+      detail:
+        "Layanan berjalan sebagai kontainer terpisah, jadi pembaruan satu aplikasi tidak mengganggu yang lain.",
+      tags: ["Docker", "Isolasi"],
+    },
+    {
+      detail:
+        "Ubuntu sebagai dasar. Pembaruan, izin, dan pemantauan resource dikerjakan langsung di host.",
+      tags: ["Ubuntu", "Terminal"],
+    },
+    {
+      detail:
+        "Layanan diakses dari perangkat lain di jaringan rumah, dengan alamat IP lokal dan port yang diatur sendiri.",
+      tags: ["LAN", "Port"],
+    },
+  ];
+
+  const renderLayer = (index: number) => {
+    if (!detail) return;
+    const item = layerData[index];
+    if (!item) return;
+    detail.replaceChildren();
+    detail.append(document.createTextNode(item.detail));
+    const foot = document.createElement("div");
+    foot.className = "stack-foot";
+    item.tags.forEach((tag) => {
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = tag;
+      foot.append(span);
+    });
+    detail.append(foot);
+    stackButtons.forEach((button, i) => {
+      button.setAttribute("aria-expanded", String(i === index));
+    });
+    stackScene?.setAttribute("data-layer", String(index));
+    detail.classList.remove("is-swapped");
+    void detail.offsetWidth;
+    detail.classList.add("is-swapped");
+  };
+
+  stackButtons.forEach((button, index) => {
+    button.addEventListener("click", () => renderLayer(index));
+  });
+
+  // Arrow keys move through the rack like a list. Selecting a row also
+  // reorients the wireframe cubes so the DOM and the 3D layer stay in sync.
+  rackList?.addEventListener("keydown", (event) => {
+    const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(event.key) || stackButtons.length === 0) return;
+    event.preventDefault();
+    const active = document.activeElement as HTMLButtonElement | null;
+    const current = Math.max(0, stackButtons.indexOf(active as HTMLButtonElement));
+    let next = current;
+    if (event.key === "ArrowDown") next = (current + 1) % stackButtons.length;
+    if (event.key === "ArrowUp") next = (current - 1 + stackButtons.length) % stackButtons.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = stackButtons.length - 1;
+    stackButtons[next]?.focus();
+    renderLayer(next);
+  });
+
+  const copyButton = document.getElementById("copy-email") as HTMLButtonElement | null;
+  const copyStatus = document.getElementById("copy-status");
+  let resetTimer: number | undefined;
+
+  copyButton?.addEventListener("click", async () => {
+    const email = copyButton.dataset.email ?? "rakha24ls@gmail.com";
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyStatus) copyStatus.textContent = "Email disalin ke papan klip.";
+      copyButton.textContent = "Tersalin";
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        copyButton.textContent = "Salin alamat";
+        if (copyStatus) copyStatus.textContent = "";
+      }, 2400);
+    } catch {
+      if (copyStatus) {
+        copyStatus.textContent = "Penyalinan gagal. Gunakan tautan email di samping.";
+      }
+    }
+  });
+  // Project screenshots open in a dialog so the details stay readable
+  // without leaving the page. The live project link stays in the card.
+  const lightbox = document.getElementById("lightbox") as HTMLDialogElement | null;
+  const lightboxImage = lightbox?.querySelector<HTMLImageElement>("[data-lightbox-image]");
+  const lightboxTitle = lightbox?.querySelector<HTMLElement>("[data-lightbox-title]");
+  const lightboxKicker = lightbox?.querySelector<HTMLElement>("[data-lightbox-kicker]");
+  const lightboxCount = lightbox?.querySelector<HTMLElement>("[data-lightbox-count]");
+  const lightboxLink = lightbox?.querySelector<HTMLAnchorElement>("[data-lightbox-link]");
+  const lightboxPrev = lightbox?.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
+  const lightboxNext = lightbox?.querySelector<HTMLButtonElement>("[data-lightbox-next]");
+  const lightboxClose = lightbox?.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+  const lightboxTriggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-lightbox]")
+  );
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lightboxIndex = 0;
+  let lightboxTrigger: HTMLElement | null = null;
+  let restoreTriggerFocus = true;
+
+  const slides = lightboxTriggers.map((trigger) => ({
+    full: trigger.dataset.full ?? "",
+    title: trigger.dataset.title ?? "",
+    kicker: trigger.dataset.kicker ?? "",
+    href: trigger.dataset.href ?? "",
+    hrefLabel: trigger.dataset.hrefLabel ?? "",
+    alt: trigger.dataset.alt ?? trigger.dataset.title ?? "",
+  }));
+
+  const renderSlide = (index: number) => {
+    if (!lightbox || !lightboxImage || slides.length === 0) return;
+    lightboxIndex = (index + slides.length) % slides.length;
+    const slide = slides[lightboxIndex];
+    lightboxImage.src = slide.full;
+    lightboxImage.alt = slide.alt;
+    if (lightboxTitle) lightboxTitle.textContent = slide.title;
+    if (lightboxKicker) lightboxKicker.textContent = slide.kicker;
+    if (lightboxCount) {
+      lightboxCount.textContent = `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(
+        slides.length
+      ).padStart(2, "0")}`;
+    }
+    if (lightboxLink) {
+      if (slide.href) {
+        lightboxLink.hidden = false;
+        lightboxLink.href = slide.href;
+        lightboxLink.textContent = slide.hrefLabel;
+        const external = /^https?:/i.test(slide.href);
+        lightboxLink.target = external ? "_blank" : "_self";
+        if (external) lightboxLink.rel = "noopener noreferrer";
+        else lightboxLink.removeAttribute("rel");
+      } else {
+        lightboxLink.hidden = true;
+        lightboxLink.removeAttribute("href");
+      }
+    }
+  };
+
+  lightboxTriggers.forEach((trigger, index) => {
+    trigger.addEventListener("click", () => {
+      if (!lightbox) return;
+      lightboxTrigger = trigger;
+      renderSlide(index);
+      lightbox.showModal();
+    });
+  });
+
+  lightboxPrev?.addEventListener("click", () => renderSlide(lightboxIndex - 1));
+  lightboxNext?.addEventListener("click", () => renderSlide(lightboxIndex + 1));
+  lightboxClose?.addEventListener("click", () => lightbox?.close());
+
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  lightbox?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      renderSlide(lightboxIndex + 1);
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      renderSlide(lightboxIndex - 1);
+    }
+  });
+
+  lightbox?.addEventListener("close", () => {
+    if (restoreTriggerFocus) lightboxTrigger?.focus();
+    restoreTriggerFocus = true;
+    lightboxImage?.removeAttribute("src");
+  });
+
+  lightboxLink?.addEventListener("click", (event) => {
+    const href = lightboxLink.getAttribute("href") ?? "";
+    if (!href.startsWith("#")) {
+      lightbox?.close();
+      return;
+    }
+    event.preventDefault();
+    restoreTriggerFocus = false;
+    lightbox?.close();
+    const target = document.querySelector<HTMLElement>(href);
+    if (target) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+    }
+    history.replaceState(null, "", href);
+  });
+
+</script>
