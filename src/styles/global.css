@@ -943,14 +943,40 @@ html[data-visual-mode="2d"] .orbit {
 
 @media (max-width: 600px) {
   .artifact-deck {
-    grid-template-columns: repeat(3, minmax(9.5rem, 1fr));
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
   }
 
+  /* Static tilt rotations make a two-row deck look broken on narrow screens. */
   .artifact {
-    scroll-snap-align: start;
+    transform: none;
+  }
+
+  .artifact:nth-child(3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "top top"
+      "body foot";
+    align-items: end;
+    gap: 0.55rem 1rem;
+    min-height: 0;
+  }
+
+  .artifact:nth-child(3) .artifact-top {
+    grid-area: top;
+  }
+
+  .artifact:nth-child(3) .artifact-body {
+    grid-area: body;
+  }
+
+  .artifact:nth-child(3) .artifact-foot {
+    grid-area: foot;
+    margin-top: 0;
+    align-self: end;
+    justify-content: flex-end;
   }
 }
 
@@ -1528,15 +1554,15 @@ html[data-visual-mode="2d"] .orbit {
 }
 
 @media (max-width: 900px) {
-  .project {
+  .project,
+  .project:nth-of-type(even) {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .project:nth-of-type(even) .project-media {
     order: 0;
   }
-
 }
 
 @media (max-width: 520px) {
