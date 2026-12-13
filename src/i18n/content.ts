@@ -137,7 +137,7 @@ const id = {
     facts: [
       { label: "Umur", value: "17 tahun" },
       { label: "Jurusan", value: "Rekayasa Perangkat Lunak" },
-      { label: "Server", value: "Ubuntu, CasaOS, Docker" },
+      { label: "Server", value: "Armbian, Docker" },
       { label: "Perangkat", value: "ESP32, Wemos, Raspberry Pi" },
     ],
     timeline: [
@@ -189,9 +189,9 @@ const id = {
       {
         kicker: "Infrastruktur",
         title: "Home server",
-        desc: "Infrastruktur komputasi pribadi berbasis CasaOS dan Docker. Penyimpanan data, otomasi, dan pusat layanan jaringan yang saya jalankan serta rawat sendiri.",
+        desc: "Infrastruktur komputasi pribadi berbasis Linux dan Docker. Penyimpanan data, otomasi, dan pusat layanan jaringan yang saya jalankan serta rawat sendiri.",
         meta: [
-          { label: "Stack", value: "CasaOS, Docker, Linux" },
+          { label: "Stack", value: "Docker, Linux" },
           { label: "Status", value: "Berjalan, dipakai harian" },
         ],
         action: "Lihat ruang server",
@@ -200,7 +200,7 @@ const id = {
           cursor: "Perbesar",
           title: "Home server",
           kicker: "Infrastruktur",
-          alt: "Dasbor CasaOS di home server dengan status CPU, RAM, penyimpanan, dan daftar aplikasi",
+          alt: "Terminal home server Armbian dengan ringkasan status sistem, suhu CPU, penggunaan memori, dan penyimpanan",
           hrefLabel: "Lihat ruang server",
           aria: "Perbesar tangkapan layar home server",
         },
@@ -259,11 +259,11 @@ const id = {
     eyebrow: "04 / Sistem",
     heading: "Ruang server ",
     headingEm: "yang saya rawat.",
-    lede: "Saya menjalankan dan merawat home server sendiri. CasaOS dan Docker jadi lapisan untuk penyimpanan, otomasi, dan layanan jaringan yang dipakai harian.",
+    lede: "Docker jadi lapisan untuk penyimpanan, otomasi, dan layanan jaringan yang dipakai harian, di atas host Armbian yang saya rawat sendiri.",
     facts: [
       { label: "Fokus", value: "Web, Linux, dan IoT" },
-      { label: "Host", value: "Ubuntu" },
-      { label: "Manajemen", value: "CasaOS dan Docker" },
+      { label: "Host", value: "Armbian, basis Ubuntu" },
+      { label: "Manajemen", value: "Docker" },
       { label: "Perangkat", value: "ESP32, Wemos D1 Mini, Raspberry Pi" },
     ],
     axis: "Rack / Y · Z",
@@ -272,11 +272,11 @@ const id = {
     layers: [
       {
         index: "01",
-        name: "CasaOS",
+        name: "SSH",
         tech: "Manajemen",
         detail:
-          "Antarmuka untuk memantau dan mengelola layanan rumah: penyimpanan, aplikasi, dan status host dari satu tempat.",
-        tags: ["CasaOS", "Dashboard"],
+          "Akses terminal ke host untuk memperbarui paket, memeriksa status layanan, dan merawat sistem dari jarak jauh.",
+        tags: ["SSH", "Terminal"],
       },
       {
         index: "02",
@@ -291,8 +291,8 @@ const id = {
         name: "Linux",
         tech: "Sistem operasi",
         detail:
-          "Ubuntu sebagai dasar. Pembaruan, izin, dan pemantauan resource dikerjakan langsung di host.",
-        tags: ["Ubuntu", "Terminal"],
+          "Armbian dengan basis Ubuntu. Pembaruan, izin, dan pemantauan resource dikerjakan langsung di host.",
+        tags: ["Armbian", "Ubuntu"],
       },
       {
         index: "04",
@@ -323,7 +323,7 @@ const id = {
         items: [
           { tool: "Linux", use: "Ubuntu, Kali, CachyOS" },
           { tool: "Docker", use: "Kontainer dan deployment" },
-          { tool: "CasaOS", use: "Manajemen home server" },
+          { tool: "SSH", use: "Administrasi server jarak jauh" },
           { tool: "Jaringan", use: "Layanan lokal" },
         ],
       },
@@ -501,7 +501,7 @@ const en: Content = {
     facts: [
       { label: "Age", value: "17 years old" },
       { label: "Major", value: "Software Engineering" },
-      { label: "Server", value: "Ubuntu, CasaOS, Docker" },
+      { label: "Server", value: "Armbian, Docker" },
       { label: "Devices", value: "ESP32, Wemos, Raspberry Pi" },
     ],
     timeline: [
@@ -553,9 +553,9 @@ const en: Content = {
       {
         kicker: "Infrastructure",
         title: "Home server",
-        desc: "A personal computing infrastructure built on CasaOS and Docker. Data storage, automation, and a network service hub that I run and maintain myself.",
+        desc: "A personal computing infrastructure built on Linux and Docker. Data storage, automation, and a network service hub that I run and maintain myself.",
         meta: [
-          { label: "Stack", value: "CasaOS, Docker, Linux" },
+          { label: "Stack", value: "Docker, Linux" },
           { label: "Status", value: "Running, used daily" },
         ],
         action: "View the server room",
@@ -564,7 +564,7 @@ const en: Content = {
           cursor: "Enlarge",
           title: "Home server",
           kicker: "Infrastructure",
-          alt: "CasaOS dashboard on the home server with CPU, RAM, storage status, and a list of applications",
+          alt: "Armbian home server terminal showing system status, CPU temperature, memory usage, and storage",
           hrefLabel: "View the server room",
           aria: "Enlarge the home server screenshot",
         },
@@ -623,11 +623,11 @@ const en: Content = {
     eyebrow: "04 / System",
     heading: "The server room ",
     headingEm: "I maintain.",
-    lede: "I run and maintain my own home server. CasaOS and Docker form the layer for storage, automation, and the network services I use every day.",
+    lede: "Docker forms the layer for storage, automation, and the network services I use every day, on an Armbian host I maintain myself.",
     facts: [
       { label: "Focus", value: "Web, Linux, and IoT" },
-      { label: "Host", value: "Ubuntu" },
-      { label: "Management", value: "CasaOS and Docker" },
+      { label: "Host", value: "Armbian, Ubuntu base" },
+      { label: "Management", value: "Docker" },
       { label: "Devices", value: "ESP32, Wemos D1 Mini, Raspberry Pi" },
     ],
     axis: "Rack / Y · Z",
@@ -636,11 +636,11 @@ const en: Content = {
     layers: [
       {
         index: "01",
-        name: "CasaOS",
+        name: "SSH",
         tech: "Management",
         detail:
-          "An interface for monitoring and managing home services: storage, applications, and host status in one place.",
-        tags: ["CasaOS", "Dashboard"],
+          "Terminal access to the host to update packages, check service status, and maintain the system remotely.",
+        tags: ["SSH", "Terminal"],
       },
       {
         index: "02",
@@ -655,8 +655,8 @@ const en: Content = {
         name: "Linux",
         tech: "Operating system",
         detail:
-          "Ubuntu as the base. Updates, permissions, and resource monitoring are handled directly on the host.",
-        tags: ["Ubuntu", "Terminal"],
+          "Armbian with an Ubuntu base. Updates, permissions, and resource monitoring are handled directly on the host.",
+        tags: ["Armbian", "Ubuntu"],
       },
       {
         index: "04",
@@ -687,7 +687,7 @@ const en: Content = {
         items: [
           { tool: "Linux", use: "Ubuntu, Kali, CachyOS" },
           { tool: "Docker", use: "Containers and deployment" },
-          { tool: "CasaOS", use: "Home server management" },
+          { tool: "SSH", use: "Remote server administration" },
           { tool: "Networking", use: "Local services" },
         ],
       },
