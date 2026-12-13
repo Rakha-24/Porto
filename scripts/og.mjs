@@ -28,7 +28,7 @@ const [serif, serifItalic, sans, mono, portrait] = await Promise.all([
     "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
     "font/woff2"
   ),
-  dataURI("src/assets/portrait.png", "image/png"),
+  dataURI("src/assets/portrait.jpg", "image/jpeg"),
 ]);
 
 const copy = {
