@@ -138,7 +138,7 @@ const id = {
       { label: "Umur", value: "17 tahun" },
       { label: "Jurusan", value: "Rekayasa Perangkat Lunak" },
       { label: "Server", value: "Armbian, Docker" },
-      { label: "Perangkat", value: "ESP32, Wemos, Raspberry Pi" },
+      { label: "Perangkat", value: "ESP32, Wemos" },
     ],
     timeline: [
       {
@@ -154,7 +154,7 @@ const id = {
         note: "Materi web desain dan praktik antarmuka.",
       },
       {
-        date: "1-2 Okt 2025",
+        date: "Okt 2025",
         title: "Pelatihan Teknologi Informasi dan Komunikasi bagi Murid",
         place: "UPT TIKP Dinas Pendidikan Provinsi Jawa Timur",
         note: "Dasar teknologi informasi dan komunikasi.",
@@ -264,7 +264,7 @@ const id = {
       { label: "Fokus", value: "Web, Linux, dan IoT" },
       { label: "Host", value: "Armbian, basis Ubuntu" },
       { label: "Manajemen", value: "Docker" },
-      { label: "Perangkat", value: "ESP32, Wemos D1 Mini, Raspberry Pi" },
+      { label: "Perangkat", value: "ESP32, Wemos D1 Mini" },
     ],
     axis: "Rack / Y · Z",
     cubeLabel: "Container / OCI",
@@ -332,7 +332,6 @@ const id = {
         items: [
           { tool: "ESP32", use: "Otomatisasi sensor" },
           { tool: "Wemos D1 Mini", use: "Prototipe cepat" },
-          { tool: "Raspberry Pi", use: "Server dan controller" },
         ],
       },
     ],
@@ -502,7 +501,7 @@ const en: Content = {
       { label: "Age", value: "17 years old" },
       { label: "Major", value: "Software Engineering" },
       { label: "Server", value: "Armbian, Docker" },
-      { label: "Devices", value: "ESP32, Wemos, Raspberry Pi" },
+      { label: "Devices", value: "ESP32, Wemos" },
     ],
     timeline: [
       {
@@ -628,7 +627,7 @@ const en: Content = {
       { label: "Focus", value: "Web, Linux, and IoT" },
       { label: "Host", value: "Armbian, Ubuntu base" },
       { label: "Management", value: "Docker" },
-      { label: "Devices", value: "ESP32, Wemos D1 Mini, Raspberry Pi" },
+      { label: "Devices", value: "ESP32, Wemos D1 Mini" },
     ],
     axis: "Rack / Y · Z",
     cubeLabel: "Container / OCI",
@@ -696,7 +695,6 @@ const en: Content = {
         items: [
           { tool: "ESP32", use: "Sensor automation" },
           { tool: "Wemos D1 Mini", use: "Rapid prototyping" },
-          { tool: "Raspberry Pi", use: "Server and controller" },
         ],
       },
     ],
