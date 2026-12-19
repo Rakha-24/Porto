@@ -1070,6 +1070,14 @@ html[data-visual-mode="2d"] .orbit {
   transition: background-color 150ms ease, color 150ms ease;
 }
 
+@media (max-width: 600px) {
+  .mode-switch button {
+    min-width: 2.9rem;
+    min-height: 2.2rem;
+    font-size: 0.6875rem;
+  }
+}
+
 .mode-switch button:hover {
   color: var(--ink);
 }
@@ -2236,6 +2244,37 @@ html[data-visual-mode="2d"] .tool-chip {
   }
 }
 
+@media (max-width: 640px) {
+  .tool-belt {
+    margin-bottom: 1.5rem;
+    padding-block: 0;
+    overflow: visible;
+    perspective: none;
+    mask-image: none;
+  }
+
+  .tool-belt-track {
+    width: auto;
+    gap: 0;
+    transform: none;
+    animation: none;
+  }
+
+  .tool-belt .belt-set {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tool-belt .belt-set:nth-child(2) {
+    display: none;
+  }
+
+  .tool-belt .belt-set .tool-chip:nth-child(n) {
+    transform: none;
+    box-shadow: 0 1px 0 var(--line);
+  }
+}
+
 /* ---------- About ---------- */
 .about-grid {
   display: grid;
@@ -2392,6 +2431,14 @@ html[data-visual-mode="2d"] .tool-chip {
   }
 }
 
+@media (max-width: 360px) {
+  .portrait-caption {
+    gap: 0.5rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.04em;
+  }
+}
+
 /* ---------- Contact ---------- */
 .contact-band {
   border-top: 1px solid var(--line);
@@ -2526,6 +2573,21 @@ html[data-visual-mode="2d"] .tool-chip {
 @media (max-width: 700px) {
   .footer-inner {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-meta {
+    font-size: 0.625rem;
+  }
+
+  .footer-links {
+    gap: 0.35rem 0.9rem;
+    font-size: 0.625rem;
+  }
+
+  .footer-links a {
+    padding-block: 0.35rem;
   }
 }
 
